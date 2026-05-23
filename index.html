@@ -61,7 +61,8 @@
   .stat-val { font-size: 1.6rem; font-weight: 800; color: var(--gold2); line-height: 1; }
   .stat-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
 
-  /* OVERALL PROGRESS */\n  .overall-prog { max-width: 520px; margin: 0 auto; }
+  /* OVERALL PROGRESS */
+  .overall-prog { max-width: 520px; margin: 0 auto; }
   .prog-header { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
   .prog-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
   .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--blue), var(--mint)); transition: width 0.5s; }
@@ -167,7 +168,7 @@
     display: flex; align-items: center; gap: 5px;
   }
   .detail-btn::after {
-    content: '▎'; display: inline-block;
+    content: '▾'; display: inline-block;
     transition: transform 0.25s ease; font-size: 0.65rem; line-height: 1;
   }
   .detail-btn:hover { background: var(--card2); border-color: var(--gold); color: var(--gold); }
@@ -210,6 +211,25 @@
   /* FOOTER */
   footer { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 0.75rem; }
   footer span { color: var(--rose); }
+
+  /* ── Weather bar ─────────────────────────────── */
+  .weather-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.73rem;
+    color: var(--muted);
+    margin-top: 5px;
+    flex-wrap: wrap;
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+  .w-icon { font-size: 1rem; line-height: 1; }
+  .w-desc { color: var(--mint); }
+  .w-temp { color: var(--gold); font-weight: 700; }
+  .w-rain { color: var(--blue); }
+  .w-loc  { color: var(--muted); font-size: 0.67rem; opacity: 0.7; }
 </style>
 </head>
 <body>
@@ -299,6 +319,7 @@
         <div class="day-num">Day 1</div>
         <div class="day-title">Home → Bruges via Dover</div>
         <div class="day-date">Monday, 25 May 2026</div>
+        <div class="weather-bar" id="w1"></div>
       </div>
       <div class="day-flags">🇬🇧 → 🇧🇪</div>
       <button class="day-toggle">▼</button>
@@ -320,9 +341,9 @@
             <div class="step-check">✓</div>
             <div class="step-icon">☀️</div>
             <div class="step-content">
-              <div class="step-time">07:00</div>
+              <div class="step-time">03:00</div>
               <div class="step-title">Rise &amp; shine — last pack</div>
-              <div class="step-sub">9 Grenville Close, Burnham SL1 8HG</div>
+              <div class="step-sub">9 Grenville Close, Burnham SL1 8HG · early start!</div>
             </div>
             <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
@@ -344,9 +365,9 @@
             <div class="step-check">✓</div>
             <div class="step-icon">🚗</div>
             <div class="step-content">
-              <div class="step-time">08:00</div>
+              <div class="step-time">03:30</div>
               <div class="step-title">Drive: Burnham → Dover Port</div>
-              <div class="step-sub">~2hr via M25 / A2 · arrive 10:00</div>
+              <div class="step-sub">~2hr via M4 / M25 / M20 · arrive ~05:30</div>
             </div>
             <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
@@ -354,7 +375,7 @@
             <p class="detail-desc">Head east on the M4 → M25 → A2 → A20 to Dover Eastern Docks. P&O recommends checking in at least 45 minutes before departure.</p>
             <div class="detail-grid">
               <div class="detail-box"><h4 class="gold">🗺 Route Tips</h4><ul>
-                <li>M25 can be busy Mon morning — leave by 7:45 if possible</li><li>Follow signs for "Eastern Docks" not Western</li><li>Fill fuel before M25 — cheaper than motorway services</li>
+                <li>M25 clear at 03:30 — no traffic, smooth run</li><li>Follow signs for "Eastern Docks" not Western</li><li>Fill fuel before M25 — cheaper than motorway services</li>
               </ul></div>
               <div class="detail-box"><h4 class="mint">⚠️ Watch out</h4><ul>
                 <li>ULEZ zone around M25/M20 junction — you're fine if car is 2015+</li><li>Dover check-in: show booking ref + passports</li>
@@ -368,14 +389,14 @@
             <div class="step-check">✓</div>
             <div class="step-icon">⛴</div>
             <div class="step-content">
-              <div class="step-time">11:00</div>
+              <div class="step-time">06:15</div>
               <div class="step-title">P&O Ferry: Dover → Calais</div>
-              <div class="step-sub">~90 min crossing · booking ref in email</div>
+              <div class="step-sub">Departs 06:15 · arrives Calais 08:45 · Spirit of France</div>
             </div>
             <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">P&O Pride of Canterbury or similar. Drive onto car deck, then head upstairs for coffee, a walk on deck, or browse the shop. Passport control is quick — have them ready.</p>
+            <p class="detail-desc">Spirit of France. Drive onto car deck, then head upstairs for coffee, a walk on deck, or browse the shop. Passport control is quick — have them ready.</p>
             <div class="detail-grid">
               <div class="detail-box"><h4 class="gold">🎉 Fun Facts</h4><ul>
                 <li>Channel is only 34km at its narrowest (near Dover)</li><li>Up to 400 ships cross daily — world's busiest waterway</li><li>White Cliffs visible from deck departing</li>
@@ -488,6 +509,7 @@
         <div class="day-num">Day 2</div>
         <div class="day-title">Bruges → Haarlem</div>
         <div class="day-date">Tuesday, 26 May 2026</div>
+        <div class="weather-bar" id="w2"></div>
       </div>
       <div class="day-flags">🇧🇪 → 🇳🇱</div>
       <button class="day-toggle">▼</button>
@@ -643,6 +665,7 @@
         <div class="day-num">Day 3</div>
         <div class="day-title">Amsterdam Day Trip 🚲</div>
         <div class="day-date">Wednesday, 27 May 2026</div>
+        <div class="weather-bar" id="w3"></div>
       </div>
       <div class="day-flags">🇳🇱 🎨</div>
       <button class="day-toggle">▼</button>
@@ -822,6 +845,7 @@
         <div class="day-num">Day 4</div>
         <div class="day-title">Haarlem → Calais → Dover → Home 🏠</div>
         <div class="day-date">Thursday, 28 May 2026</div>
+        <div class="weather-bar" id="w4"></div>
       </div>
       <div class="day-flags">🇳🇱 → ⛴ → 🇬🇧</div>
       <button class="day-toggle">▼</button>
@@ -891,9 +915,9 @@
             <div class="step-check">✓</div>
             <div class="step-icon">⛴</div>
             <div class="step-content">
-              <div class="step-time">~13:30</div>
+              <div class="step-time">19:00</div>
               <div class="step-title">P&O Ferry: Calais → Dover</div>
-              <div class="step-sub">Return crossing · ~90 min · booking ref in email</div>
+              <div class="step-sub">Departs Calais 19:00 · arrives Dover 19:30 · P&O Liberte</div>
             </div>
             <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
@@ -1092,6 +1116,55 @@
   loadState();
   updateProgress();
   updateTotal();
+
+  // ── Live weather (Open-Meteo, no API key needed) ─────────────────────────────
+  const weatherCfg = [
+    { id: 'w1', date: '2026-05-25', lat: 51.2093, lon: 3.2247, tz: 'Europe%2FBrussels',  label: 'Bruges' },
+    { id: 'w2', date: '2026-05-26', lat: 52.3874, lon: 4.6462, tz: 'Europe%2FAmsterdam', label: 'Haarlem' },
+    { id: 'w3', date: '2026-05-27', lat: 52.3676, lon: 4.9041, tz: 'Europe%2FAmsterdam', label: 'Amsterdam' },
+    { id: 'w4', date: '2026-05-28', lat: 52.3874, lon: 4.6462, tz: 'Europe%2FAmsterdam', label: 'Haarlem' },
+  ];
+  function wIcon(c) {
+    if (c===0)        return '☀️';
+    if (c<=2)         return '🌤';
+    if (c===3)        return '☁️';
+    if (c<=48)        return '🌫';
+    if (c<=55)        return '🌦';
+    if (c<=65)        return '🌧';
+    if (c<=77)        return '❄️';
+    if (c<=82)        return '🌧';
+    return '⛈';
+  }
+  function wDesc(c) {
+    if (c===0)  return 'Clear sky';
+    if (c<=2)   return 'Mostly sunny';
+    if (c===3)  return 'Overcast';
+    if (c<=48)  return 'Foggy';
+    if (c<=55)  return 'Light drizzle';
+    if (c<=65)  return 'Rain';
+    if (c<=77)  return 'Snow';
+    if (c<=82)  return 'Rain showers';
+    return 'Thunderstorm';
+  }
+  async function loadWeather() {
+    for (const cfg of weatherCfg) {
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode&timezone=${cfg.tz}&start_date=${cfg.date}&end_date=${cfg.date}`;
+        const d = await (await fetch(url)).json();
+        const max  = Math.round(d.daily.temperature_2m_max[0]);
+        const min  = Math.round(d.daily.temperature_2m_min[0]);
+        const rain = d.daily.precipitation_probability_max[0];
+        const code = d.daily.weathercode[0];
+        const el   = document.getElementById(cfg.id);
+        if (el) {
+          el.innerHTML = `<span class="w-icon">${wIcon(code)}</span><span class="w-desc">${wDesc(code)}</span><span class="w-temp">${min}–${max}°C</span><span class="w-rain">💧 ${rain}%</span><span class="w-loc">${cfg.label}</span>`;
+          el.style.display = 'flex';
+        }
+      } catch(e) { /* silently hide if offline */ }
+    }
+  }
+  window.addEventListener('load', loadWeather);
+
 </script>
 </body>
 </html>
