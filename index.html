@@ -131,9 +131,11 @@
   .steps { list-style: none; display: flex; flex-direction: column; gap: 4px; }
   .step {
     border-radius: 8px; overflow: hidden;
-    border: 1px solid transparent; transition: border-color 0.2s;
+    border: 1px solid var(--border); transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 4px;
   }
-  .step.checked { border-color: rgba(61,214,172,0.25); }
+  .step.checked { border-color: rgba(61,214,172,0.3); }
+  .step.open { border-color: rgba(232,160,32,0.5); box-shadow: 0 2px 16px rgba(232,160,32,0.08); }
   .step-row {
     display: flex; align-items: center; gap: 12px;
     padding: 12px 14px; cursor: pointer;
@@ -142,6 +144,7 @@
   }
   .step-row:hover { background: var(--card2); }
   .step.checked .step-row { background: rgba(61,214,172,0.06); }
+  .step.open .step-row { background: var(--card2); }
 
   .step-check {
     width: 22px; height: 22px; border-radius: 50%;
@@ -159,15 +162,22 @@
 
   .detail-btn {
     background: transparent; border: 1px solid var(--border);
-    border-radius: 6px; color: var(--muted); font-size: 0.7rem;
-    padding: 4px 8px; cursor: pointer; white-space: nowrap;
+    border-radius: 6px; color: var(--muted); font-size: 0.72rem;
+    padding: 5px 10px; cursor: pointer; white-space: nowrap;
     transition: all 0.2s; flex-shrink: 0;
+    display: flex; align-items: center; gap: 5px;
   }
-  .detail-btn:hover, .step.open .detail-btn { background: var(--gold); border-color: var(--gold); color: #080d1a; }
+  .detail-btn::after {
+    content: 'â¾'; display: inline-block;
+    transition: transform 0.25s ease; font-size: 0.65rem; line-height: 1;
+  }
+  .detail-btn:hover { background: var(--card2); border-color: var(--gold); color: var(--gold); }
+  .step.open .detail-btn { background: rgba(232,160,32,0.12); border-color: var(--gold); color: var(--gold); }
+  .step.open .detail-btn::after { transform: rotate(180deg); }
 
   .detail-panel {
-    display: none; padding: 16px 14px 14px;
-    background: var(--card); border-top: 1px solid var(--border);
+    display: none; padding: 16px 14px 16px;
+    background: var(--card); border-top: 2px solid rgba(232,160,32,0.35);
     font-size: 0.82rem;
   }
   .step.open .detail-panel { display: block; }
@@ -182,7 +192,7 @@
   .detail-box h4.rose { color: var(--rose); }
   .detail-box ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
   .detail-box ul li { color: var(--muted); padding-left: 14px; position: relative; line-height: 1.4; }
-  .detail-box ul li::before { content: '→'; position: absolute; left: 0; color: var(--gold); }
+  .detail-box ul li::before { content: 'â'; position: absolute; left: 0; color: var(--gold); }
   .detail-box .ref { font-size: 0.78rem; color: var(--blue); word-break: break-all; }
 
   /* SPEND SUMMARY */
@@ -207,9 +217,9 @@
 
 <div class="hero">
   <div class="stars" id="stars"></div>
-  <div class="badge">May 25 – 28 · 2026</div>
+  <div class="badge">May 25 â 28 Â· 2026</div>
   <h1>VS26 Road Trip</h1>
-  <p class="hero-sub">Valur &amp; Shirley's Grand Adventure · England → Belgium → Netherlands</p>
+  <p class="hero-sub">Valur &amp; Shirley's Grand Adventure Â· England â Belgium â Netherlands</p>
 
   <!-- ROUTE MAP SVG -->
   <div class="route-map">
@@ -223,63 +233,132 @@
           <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
+      <!-- Route line -->
       <path d="M60,80 Q120,60 180,90 Q210,105 240,100 Q300,85 360,100 Q420,115 480,80 Q520,60 555,80"
             stroke="#4a9eff" stroke-width="2" fill="none" stroke-dasharray="6,4" opacity="0.6" marker-end="url(#arr)"/>
+      <!-- Locations -->
+      <!-- Burnham -->
       <circle cx="60" cy="80" r="7" fill="#e8a020" filter="url(#glow)"/>
-      <text x="60" y="68" text-anchor="middle" fill="#f5c842" font-size="9" font-weight="bold">🏠 Burnham</text>
+      <text x="60" y="68" text-anchor="middle" fill="#f5c842" font-size="9" font-weight="bold">ð  Burnham</text>
+      <!-- Dover -->
       <circle cx="180" cy="90" r="5" fill="#4a9eff"/>
-      <text x="180" y="106" text-anchor="middle" fill="#7a8aaa" font-size="8">⚓ Dover</text>
+      <text x="180" y="106" text-anchor="middle" fill="#7a8aaa" font-size="8">â Dover</text>
+      <!-- Calais -->
       <circle cx="240" cy="100" r="5" fill="#4a9eff"/>
-      <text x="240" y="116" text-anchor="middle" fill="#7a8aaa" font-size="8">⚓ Calais</text>
+      <text x="240" y="116" text-anchor="middle" fill="#7a8aaa" font-size="8">â Calais</text>
+      <!-- Bruges -->
       <circle cx="340" cy="92" r="8" fill="#ff6b8a" filter="url(#glow)"/>
-      <text x="340" y="80" text-anchor="middle" fill="#ff6b8a" font-size="9" font-weight="bold">🍺 Bruges</text>
+      <text x="340" y="80" text-anchor="middle" fill="#ff6b8a" font-size="9" font-weight="bold">ðº Bruges</text>
+      <!-- Haarlem -->
       <circle cx="470" cy="78" r="8" fill="#3dd6ac" filter="url(#glow)"/>
-      <text x="470" y="66" text-anchor="middle" fill="#3dd6ac" font-size="9" font-weight="bold">🌷 Haarlem</text>
+      <text x="470" y="66" text-anchor="middle" fill="#3dd6ac" font-size="9" font-weight="bold">ð· Haarlem</text>
+      <!-- Amsterdam -->
       <circle cx="555" cy="80" r="7" fill="#f5c842" filter="url(#glow)"/>
-      <text x="555" y="68" text-anchor="middle" fill="#f5c842" font-size="9" font-weight="bold">🚲 Amsterdam</text>
-      <text x="210" y="140" text-anchor="middle" fill="#263354" font-size="11" font-style="italic">English Channel 🌊</text>
+      <text x="555" y="68" text-anchor="middle" fill="#f5c842" font-size="9" font-weight="bold">ð²2 Amsterdam</text>
+      <!-- Sea label -->
+      <text x="210" y="140" text-anchor="middle" fill="#263354" font-size="11" font-style="italic">English Channel ð</text>
+      <!-- Distance labels -->
       <text x="130" y="72" fill="#263354" font-size="7">~95mi</text>
       <text x="295" y="82" fill="#263354" font-size="7">~170km</text>
       <text x="408" y="75" fill="#263354" font-size="7">~280km</text>
     </svg>
   </div>
 
+  <!-- STATS -->
   <div class="stats-strip">
     <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">Days</div></div>
     <div class="stat"><div class="stat-val">3</div><div class="stat-lbl">Countries</div></div>
     <div class="stat"><div class="stat-val">~900km</div><div class="stat-lbl">Road + Sea</div></div>
-    <div class="stat"><div class="stat-val">£662+</div><div class="stat-lbl">Pre-booked</div></div>
+    <div class="stat"><div class="stat-val">Â£662+</div><div class="stat-lbl">Pre-booked</div></div>
   </div>
 
+  <!-- OVERALL PROGRESS -->
   <div class="overall-prog">
-    <div class="prog-header"><span>Overall Adventure Progress</span><span id="overall-pct">0%</span></div>
+    <div class="prog-header">
+      <span>Overall Adventure Progress</span>
+      <span id="overall-pct">0%</span>
+    </div>
     <div class="prog-bar"><div class="prog-fill" id="overall-fill" style="width:0%"></div></div>
   </div>
 </div>
 
+<!-- MAIN -->
 <div class="main">
+
+  <!-- DAY 1 -->
   <div class="day-card open" id="day1">
     <div class="day-header" onclick="toggleDay('day1')">
-      <div class="day-ring"><svg width="48" height="48" viewBox="0 0 48 48"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle class="ring-fg" id="ring1" cx="24" cy="24" r="20" stroke="var(--rose)" stroke-dasharray="125.66" stroke-dashoffset="125.66"/></svg><div class="ring-pct" id="pct1">0%</div></div>
-      <div class="day-info"><div class="day-num">Day 1</div><div class="day-title">Home → Bruges via Dover</div><div class="day-date">Monday, 25 May 2026</div></div>
-      <div class="day-flags">🇬🇧 → 🇧🇪</div><button class="day-toggle">▼</button>
+      <div class="day-ring">
+        <svg width="48" height="48" viewBox="0 0 48 48">
+          <circle class="ring-bg" cx="24" cy="24" r="20"/>
+          <circle class="ring-fg" id="ring1" cx="24" cy="24" r="20"
+            stroke="var(--rose)" stroke-dasharray="125.66" stroke-dashoffset="125.66"/>
+        </svg>
+        <div class="ring-pct" id="pct1">0%</div>
+      </div>
+      <div class="day-info">
+        <div class="day-num">Day 1</div>
+        <div class="day-title">Home â Bruges via Dover</div>
+        <div class="day-date">Monday, 25 May 2026</div>
+      </div>
+      <div class="day-flags">ð¬ð§ â ð§ðª</div>
+      <button class="day-toggle">â¼</button>
     </div>
     <div class="day-body">
-      <div class="spend-bar"><span>Pre-booked:</span><span class="spend-prepaid">⛴ Ferry + 🏨 Hotel £155 incl.</span><span class="spend-sep">|</span><div class="spend-extra-wrap"><label>Day extras £</label><input class="spend-input" type="number" id="extra1" placeholder="0" oninput="updateTotal()"></div></div>
+      <div class="spend-bar">
+        <span>Pre-booked:</span>
+        <span class="spend-prepaid">â´ Ferry + ð¨ Hotel Â£155 incl.</span>
+        <span class="spend-sep">|</span>
+        <div class="spend-extra-wrap">
+          <label>Day extras Â£</label>
+          <input class="spend-input" type="number" id="extra1" placeholder="0" oninput="updateTotal()">
+        </div>
+      </div>
       <ul class="steps" id="steps1">
-        <li class="step" data-id="1-1"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">☀️</div><div class="step-content"><div class="step-time">07:00</div><div class="step-title">Rise &amp; shine — last pack</div><div class="step-sub">9 Grenville Close, Burnham SL1 8HG</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">Final prep at home. Check passports, car documents, and make sure the ferry confirmation is saved offline.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">📋 Checklist</h4><ul><li>Passports for both</li><li>Driving licence</li><li>Car insurance green card</li><li>European breakdown cover docs</li><li>This itinerary (offline)</li></ul></div><div class="detail-box"><h4 class="blue">💡 Tips</h4><ul><li>Pack snacks — ferry food is pricey</li><li>Euros cash handy (Belgium parking)</li><li>Charge all devices overnight</li></ul></div></div></div></li>
-        <li class="step" data-id="1-2"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">🚗</div><div class="step-content"><div class="step-time">08:00</div><div class="step-title">Drive: Burnham → Dover Port</div><div class="step-sub">~2hr via M25 / A2 · arrive 10:00</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">Head east on the M4 → M25 → A2 → A20 to Dover Eastern Docks. P&O recommends checking in at least 45 minutes before departure.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🗺 Route Tips</h4><ul><li>M25 can be busy Mon morning — leave by 7:45</li><li>Follow signs for "Eastern Docks" not Western</li><li>Fill fuel before M25 — cheaper than motorway</li></ul></div><div class="detail-box"><h4 class="mint">⚠️ Watch out</h4><ul><li>ULEZ zone around M25/M20 junction</li><li>Dover check-in: show booking ref + passports</li></ul></div></div></div></li>
-        <li class="step" data-id="1-3"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">⛴</div><div class="step-content"><div class="step-time">11:00</div><div class="step-title">P&amp;O Ferry: Dover → Calais</div><div class="step-sub">~90 min crossing · booking ref in email</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">P&O Pride of Canterbury or similar. Drive onto car deck, then head upstairs for coffee, a walk on deck, or browse the shop.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🎉 Fun Facts</h4><ul><li>Channel is only 34km at its narrowest</li><li>Up to 400 ships cross daily</li><li>White Cliffs visible from deck departing</li></ul></div><div class="detail-box"><h4 class="blue">🛳 On Board</h4><ul><li>Bureaux de change on board (poor rate)</li><li>Café serves decent coffee</li><li>Cars load front-first, reverse off in Calais</li></ul></div></div></div></li>
-        <li class="step" data-id="1-4"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">🇧🇪</div><div class="step-content"><div class="step-time">~13:30</div><div class="step-title">Drive: Calais → Bruges</div><div class="step-sub">~1h 20min · 130km via E40 motorway</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">Straight shot down the E40 into Belgium. Belgian motorways are free. Bruges old town has a low-emission zone — park at P+R car parks on the edge.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🚗 Driving in Belgium</h4><ul><li>Speed: 120km/h motorway, 70 regional, 50 urban</li><li>Priority to the right at unmarked junctions</li><li>Parking: use P+R Katelijne or Zilverpand</li></ul></div><div class="detail-box"><h4 class="blue">🏙 Bruges Facts</h4><ul><li>Medieval city — UNESCO World Heritage centre</li><li>Known as "Venice of the North" — 80+ canals</li><li>53 windmills once dotted the city walls</li></ul></div></div></div></li>
-        <li class="step" data-id="1-5"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">🏨</div><div class="step-content"><div class="step-time">13:00–20:30</div><div class="step-title">Check in — B&amp;B Huis 'T Schaep</div><div class="step-sub">Korte Vuldersstraat 14, Historic Centre · Conf. #5130.452.090</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">A gorgeous B&amp;B right in Bruges's historic centre — breakfast included! You requested arrival 10–11am; official check-in opens at 13:00 so they may hold bags early. Checkout by 11:30 Tuesday.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🏨 Booking Details</h4><ul><li><strong>Hotel:</strong> B&amp;B Huis 'T Schaep</li><li><strong>Address:</strong> Korte Vuldersstraat 14, 8000 Bruges</li><li><strong>Phone:</strong> +32 50 34 06 30</li><li><strong>Conf #:</strong> 5130.452.090 · PIN: 3858</li><li><strong>Paid:</strong> ~£155 (€179.40) — non-refundable</li><li><strong>Breakfast:</strong> Included ✅</li></ul></div><div class="detail-box"><h4 class="mint">🗝️ Good To Know</h4><ul><li>Check-in: 13:00–20:30 (you requested 10–11am)</li><li>Check-out: by 11:30 Tuesday</li><li>Free WiFi in rooms</li><li>Parking nearby — €14.70/day, no reservation needed</li><li>Large double bed (151–180cm wide)</li><li>NON-REFUNDABLE — no changes!</li></ul></div></div></div></li>
-        <li class="step" data-id="1-6"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">🍽</div><div class="step-content"><div class="step-time">19:30</div><div class="step-title">Dinner — Belgian Pigeon House</div><div class="step-sub">Reservierungsref. via TheFork · medieval cellar &amp; charcoal oven</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">A Bruges gem in a 15th-century building with a vaulted brick cellar. The charcoal oven produces incredible steaks and the Belgian beer list is extensive.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🥩 Must Order</h4><ul><li>Côte à l'os from the charcoal oven</li><li>Moules-frites (classic Belgian mussels)</li><li>Local Trappist beer — Westvleteren if available</li></ul></div><div class="detail-box"><h4 class="rose">📞 Booking Info</h4><ul><li>Booked via TheFork — confirm on arrival</li><li>Tell them it's a special trip!</li></ul></div></div></div></li>
-      </ul>
-    </div>
-  </div><div class="detail-box"><h4 class="gold">🗺 Route Tips</h4><ul>
-                <li>M25 can be busy Mon morning — leave by 7:45 if possible</li><li>Follow signs for "Eastern Docks" not Western</li><li>Fill fuel before M25 — cheaper than motorway services</li>
+
+        <li class="step" data-id="1-1">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">â</div>
+            <div class="step-icon">âï¸</div>
+            <div class="step-content">
+              <div class="step-time">07:00</div>
+              <div class="step-title">Rise &amp; shine â last pack</div>
+              <div class="step-sub">9 Grenville Close, Burnham SL1 8HG</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Final prep at home. Check passports, car documents, and make sure the ferry confirmation is saved offline (screenshot it â you'll need it without WiFi).</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">ð Checklist</h4><ul>
+                <li>Passports for both</li><li>Driving licence</li><li>Car insurance green card</li><li>European breakdown cover docs</li><li>This itinerary (offline)</li>
               </ul></div>
-              <div class="detail-box"><h4 class="mint">⚠️ Watch out</h4><ul>
-                <li>ULEZ zone around M25/M20 junction — you're fine if car is 2015+</li><li>Dover check-in: show booking ref + passports</li>
+              <div class="detail-box"><h4 class="blue">ð¡ Tips</h4><ul>
+                <li>Pack snacks â ferry food is pricey</li><li>Euros cash handy (Belgium parking)</li><li>Charge all devices overnight</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="1-2">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">â</div>
+            <div class="step-icon">ð</div>
+            <div class="step-content">
+               <div class="step-time">08:00</div>
+              <div class="step-title">Drive: Burnham â Dover Port</div>
+              <div class="step-sub">~2hr via M25 / A2 Â· arrive 10:00</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Head east on the M4 â M25 â A2 â A20 to Dover Eastern Docks. P&O recommends checking in at least 45 minutes before departure.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">ðº Route Tips</h4><ul>
+                <li>M25 can be busy Mon morning â leave by 7:45 if possible</li><li>Follow signs for "Eastern Docks" not Western</li><li>Fill fuel before M25 â cheaper than motorway services</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="mint">â ï¸ Watch out</h4><ul>
+                <li>ULEZ zone around M25/M20 junction â you're fine if car is 2015+</li><li>Dover check-in: show booking ref + passports</li>
               </ul></div>
             </div>
           </div>
@@ -287,23 +366,23 @@
 
         <li class="step" data-id="1-3">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">⛴</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">â´</div>
             <div class="step-content">
               <div class="step-time">11:00</div>
-              <div class="step-title">P&O Ferry: Dover → Calais</div>
-              <div class="step-sub">~90 min crossing · booking ref in email</div>
+              <div class="step-title">P&O Ferry: Dover â Calais</div>
+              <div class="step-sub">~90 min crossing Â· booking ref in email</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">P&O Pride of Canterbury or similar. Drive onto car deck, then head upstairs for coffee, a walk on deck, or browse the shop. Passport control is quick — have them ready.</p>
+            <p class="detail-desc">P&O Pride of Canterbury or similar. Drive onto car deck, then head upstairs for coffee, a walk on deck, or browse the shop. Passport control is quick â have them ready.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🎉 Fun Facts</h4><ul>
-                <li>Channel is only 34km at its narrowest (near Dover)</li><li>Up to 400 ships cross daily — world's busiest waterway</li><li>White Cliffs visible from deck departing</li>
+              <div class="detail-box"><h4 class="gold">ð Fun Facts</h4><ul>
+                <li>Channel is only 34km at its narrowest (near Dover)</li><li>Up to 400 ships cross daily â world's busiest waterway</li><li>White Cliffs visible from deck departing</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">🛳 On Board</h4><ul>
-                <li>Bureaux de change on board (poor rate — use ATM in Calais)</li><li>Café serves decent coffee and breakfast rolls</li><li>Cars load front-first, reverse off in Calais</li>
+              <div class="detail-box"><h4 class="blue">ð³ On Board</h4><ul>
+                <li>Bureaux de change on board (poor rate â use ATM in Calais)</li><li>CafÃ© serves decent coffee and breakfast rolls</li><li>Cars load front-first, reverse off in Calais</li>
               </ul></div>
             </div>
           </div>
@@ -311,23 +390,23 @@
 
         <li class="step" data-id="1-4">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🇧🇪</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð§ðª</div>
             <div class="step-content">
               <div class="step-time">~13:30</div>
-              <div class="step-title">Drive: Calais → Bruges</div>
-              <div class="step-sub">~1h 20min · 130km via E40 motorway</div>
+              <div class="step-title">Drive: Calais â Bruges</div>
+              <div class="step-sub">~1h 20min Â· 130km via E40 motorway</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Straight shot down the E40 into Belgium. Switch to local time (same timezone). Belgian motorways are free. Bruges old town has a low-emission zone — park at one of the P+R car parks on the edge and walk or take the shuttle.</p>
+            <p class="detail-desc">Straight shot down the E40 into Belgium. Switch to local time (same timezone). Belgian motorways are free. Bruges old town has a low-emission zone â park at one of the P+R car parks on the edge and walk or take the shuttle.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🚗 Driving in Belgium</h4><ul>
-                <li>Speed: 120km/h motorway, 70 regional, 50 urban</li><li>Priority to the right at unmarked junctions</li><li>Bruges LEZ — check if your car needs a sticker</li><li>Parking: use P+R Katelijne or Zilverpand</li>
+              <div class="detail-box"><h4 class="gold">ð Driving in Belgium</h4><ul>
+                <li>Speed: 120km/h motorway, 70 regional, 50 urban</li><li>Priority to the right at unmarked junctions</li><li>Bruges LEZ â check if your car needs a sticker</li><li>Parking: use P+R Katelijne or Zilverpand</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">🏙 Bruges Facts</h4><ul>
-                <li>Medieval city — UNESCO World Heritage centre</li><li>Known as "Venice of the North" — 80+ canals</li><li>53 windmills once dotted the city walls</li>
+              <div class="detail-box"><h4 class="blue">ð Bruges Facts</h4><ul>
+                <li>Medieval city â UNESCO World Heritage centre</li><li>Known as "Venice of the North" â 80+ canals</li><li>53 windmills once dotted the city walls</li>
               </ul></div>
             </div>
           </div>
@@ -335,33 +414,33 @@
 
         <li class="step" data-id="1-5">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🏨</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð¨</div>
             <div class="step-content">
-              <div class="step-time">13:00–20:30</div>
-              <div class="step-title">Check in — B&amp;B Huis 'T Schaep</div>
-              <div class="step-sub">Korte Vuldersstraat 14, Historic Centre · Conf. #5130.452.090</div>
+              <div class="step-time">13:00â20:30</div>
+              <div class="step-title">Check in â B&amp;B Huis 'T Schaep</div>
+              <div class="step-sub">Korte Vuldersstraat 14, Historic Centre Â· Conf. #5130.452.090</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">A gorgeous B&amp;B right in Bruges's historic centre — breakfast included, so no rush in the morning! You requested arrival 10–11am; official check-in opens at 13:00 so they may hold your bags early. Checkout is by 11:30 Tuesday. The Rozenhoedkaai canal corner (most-photographed in Bruges) is a 5-minute stroll.</p>
+            <p class="detail-desc">A gorgeous B&amp;B right in Bruges's historic centre â breakfast included, so no rush in the morning! You requested arrival 10â11am; official check-in opens at 13:00 so they may hold your bags early. Checkout is by 11:30 Tuesday. The Rozenhoedkaai canal corner (most-photographed in Bruges) is a 5-minute stroll.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🏨 Booking Details</h4><ul>
+              <div class="detail-box"><h4 class="gold">ð¨ Booking Details</h4><ul>
                 <li><strong>Hotel:</strong> B&amp;B Huis 'T Schaep</li>
                 <li><strong>Address:</strong> Korte Vuldersstraat 14, 8000 Bruges</li>
                 <li><strong>Phone:</strong> +32 50 34 06 30</li>
-                <li><strong>Conf #:</strong> 5130.452.090 · PIN: 3858</li>
-                <li><strong>Paid:</strong> ~£155 (€179.40) — non-refundable</li>
-                <li><strong>Breakfast:</strong> Included ✅</li>
+                <li><strong>Conf #:</strong> 5130.452.090 Â· PIN: 3858</li>
+                <li><strong>Paid:</strong> ~Â£155 (â¬179.40) â non-refundable</li>
+                <li><strong>Breakfast:</strong> Included â</li>
               </ul></div>
-              <div class="detail-box"><h4 class="mint">🗝️ Good To Know</h4><ul>
-                <li>Check-in: 13:00–20:30 (you requested 10–11am arrival)</li>
+              <div class="detail-box"><h4 class="mint">ðï¸ Good To Know</h4><ul>
+                <li>Check-in: 13:00â20:30 (you requested 10â11am arrival)</li>
                 <li>Check-out: by 11:30 Tuesday</li>
                 <li>Free WiFi in rooms</li>
-                <li>Parking nearby — €14.70/day, no reservation needed</li>
-                <li>Large double bed (151–180cm wide)</li>
-                <li>Cancellation policy: non-refundable — no changes!</li>
+                <li>Parking nearby â â¬14.70/day, no reservation needed</li>
+                <li>Large double bed (151â180cm wide)</li>
+                <li>Cancellation policy: non-refundable â no changes!</li>
               </ul></div>
             </div>
           </div>
@@ -369,23 +448,23 @@
 
         <li class="step" data-id="1-6">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🍽</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð½</div>
             <div class="step-content">
               <div class="step-time">19:30</div>
-              <div class="step-title">Dinner — Belgian Pigeon House</div>
-              <div class="step-sub">Reservierungsref. via TheFork · medieval cellar &amp; charcoal oven</div>
+              <div class="step-title">Dinner â Belgian Pigeon House</div>
+              <div class="step-sub">Reservierungsref. via TheFork Â· medieval cellar &amp; charcoal oven</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
             <p class="detail-desc">A Bruges gem hidden in a 15th-century building with a vaulted brick cellar and a legend of smuggling tunnels beneath. The charcoal oven produces incredible steaks and the Belgian beer list is extensive. Perfect for a special first-night dinner.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🥩 Must Order</h4><ul>
-                <li>Côte à l'os (bone-in ribeye) from the charcoal oven</li><li>Moules-frites (classic Belgian mussels &amp; fries)</li><li>Local Trappist beer — Westvleteren if available</li>
+              <div class="detail-box"><h4 class="gold">ð¥© Must Order</h4><ul>
+                <li>CÃ´te Ã  l'os (bone-in ribeye) from the charcoal oven</li><li>Moules-frites (classic Belgian mussels &amp; fries)</li><li>Local Trappist beer â Westvleteren if available</li>
               </ul></div>
-              <div class="detail-box"><h4 class="rose">📞 Booking Info</h4><ul>
-                <li class="ref">Booked via TheFork — confirm on arrival</li><li>Address: check TheFork confirmation email</li><li>Tell them it's a special trip!</li>
+              <div class="detail-box"><h4 class="rose">ð Booking Info</h4><ul>
+                <li class="ref">Booked via TheFork â confirm on arrival</li><li>Address: check TheFork confirmation email</li><li>Tell them it's a special trip!</li>
               </ul></div>
             </div>
           </div>
@@ -408,19 +487,19 @@
       </div>
       <div class="day-info">
         <div class="day-num">Day 2</div>
-        <div class="day-title">Bruges → Haarlem</div>
+        <div class="day-title">Bruges â Haarlem</div>
         <div class="day-date">Tuesday, 26 May 2026</div>
       </div>
-      <div class="day-flags">🇧🇪 → 🇳🇱</div>
-      <button class="day-toggle">▼</button>
+      <div class="day-flags">ð§ðª â ð³ð±</div>
+      <button class="day-toggle">â¼</button>
     </div>
     <div class="day-body">
       <div class="spend-bar">
         <span>Pre-booked:</span>
-        <span class="spend-prepaid">🏠 Haarlem Studio £230.09</span>
+        <span class="spend-prepaid">ð  Haarlem Studio Â£230.09</span>
         <span class="spend-sep">|</span>
         <div class="spend-extra-wrap">
-          <label>Day extras £</label>
+          <label>Day extras Â£</label>
           <input class="spend-input" type="number" id="extra2" placeholder="0" oninput="updateTotal()">
         </div>
       </div>
@@ -428,23 +507,23 @@
 
         <li class="step" data-id="2-1">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">☕</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">â</div>
             <div class="step-content">
               <div class="step-time">09:00</div>
               <div class="step-title">Bruges Morning Walk &amp; Breakfast</div>
               <div class="step-sub">Explore before checkout at 11</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Bruges is magical before the tourist crowds arrive. Grab pastries and coffee from a local bakery and walk along the canals in the morning mist. This is your last couple of hours — make them count.</p>
+            <p class="detail-desc">Bruges is magical before the tourist crowds arrive. Grab pastries and coffee from a local bakery and walk along the canals in the morning mist. This is your last couple of hours â make them count.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🥐 Breakfast Spots</h4><ul>
-                <li>Vero Caffe — great espresso near Markt</li><li>Boulangerie Desramaults — artisan bakery</li><li>Or your hotel breakfast if included</li>
+              <div class="detail-box"><h4 class="gold">ð¥ Breakfast Spots</h4><ul>
+                <li>Vero Caffe â great espresso near Markt</li><li>Boulangerie Desramaults â artisan bakery</li><li>Or your hotel breakfast if included</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">📸 Photo Spots</h4><ul>
-                <li>Rozenhoedkaai at sunrise — golden reflections</li><li>Begijnhof convent gardens — serene</li><li>Bonifacius bridge — most romantic in Bruges</li>
+              <div class="detail-box"><h4 class="blue">ð¸ Photo Spots</h4><ul>
+                <li>Rozenhoedkaai at sunrise â golden reflections</li><li>Begijnhof convent gardens â serene</li><li>Bonifacius bridge â most romantic in Bruges</li>
               </ul></div>
             </div>
           </div>
@@ -452,23 +531,23 @@
 
         <li class="step" data-id="2-2">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🚗</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð</div>
             <div class="step-content">
               <div class="step-time">11:00</div>
-              <div class="step-title">Drive: Bruges → Haarlem</div>
-              <div class="step-sub">~3h · 270km via E40/A16/A4</div>
+              <div class="step-title">Drive: Bruges â Haarlem</div>
+              <div class="step-sub">~3h Â· 270km via E40/A16/A4</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Head north through Ghent and Antwerp into the Netherlands. The drive crosses the iconic Westerscheldetunnel under the Scheldt river (toll ~€5). Rotterdam then The Hague and up to Haarlem.</p>
+            <p class="detail-desc">Head north through Ghent and Antwerp into the Netherlands. The drive crosses the iconic Westerscheldetunnel under the Scheldt river (toll ~â¬5). Rotterdam then The Hague and up to Haarlem.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🛣 Route Notes</h4><ul>
-                <li>Westerscheldetunnel toll ~€5 — have euros ready</li><li>Dutch speed cameras are merciless — stick to 100/130km/h</li><li>Rotterdam skyline worth a photo stop if time</li><li>Haarlem: park at Raaks Garage (city centre)</li>
+              <div class="detail-box"><h4 class="gold">ð£ Route Notes</h4><ul>
+                <li>Westerscheldetunnel toll ~â¬5 â have euros ready</li><li>Dutch speed cameras are merciless â stick to 100/130km/h</li><li>Rotterdam skyline worth a photo stop if time</li><li>Haarlem: park at Raaks Garage (city centre)</li>
               </ul></div>
-              <div class="detail-box"><h4 class="mint">🌷 Netherlands Facts</h4><ul>
-                <li>25% of Netherlands is below sea level</li><li>More bikes than people (23 million bikes!)</li><li>Haarlem is older than Amsterdam — founded 1245</li>
+              <div class="detail-box"><h4 class="mint">ð· Netherlands Facts</h4><ul>
+                <li>25% of Netherlands is below sea level</li><li>More bikes than people (23 million bikes!)</li><li>Haarlem is older than Amsterdam â founded 1245</li>
               </ul></div>
             </div>
           </div>
@@ -476,23 +555,23 @@
 
         <li class="step" data-id="2-3">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🏠</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð </div>
             <div class="step-content">
               <div class="step-time">~14:00</div>
-              <div class="step-title">Check in — Haarlem Studio Apartment</div>
-              <div class="step-sub">2 nights · £230.09 pre-paid · check-in details in email</div>
+              <div class="step-title">Check in â Haarlem Studio Apartment</div>
+              <div class="step-sub">2 nights Â· Â£230.09 pre-paid Â· check-in details in email</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
             <p class="detail-desc">Your home base for two nights in one of the Netherlands' most charming cities. Haarlem has the same canal architecture as Amsterdam but without the crowds. Drop bags and hit the Grote Markt (main square).</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🏙 Haarlem Highlights</h4><ul>
-                <li>Grote Markt — stunning main square</li><li>Frans Hals Museum — Dutch masters</li><li>Jopenkerk — craft brewery in a church(!)</li><li>Haarlemmerhout — oldest public park in Netherlands</li>
+              <div class="detail-box"><h4 class="gold">ð Haarlem Highlights</h4><ul>
+                <li>Grote Markt â stunning main square</li><li>Frans Hals Museum â Dutch masters</li><li>Jopenkerk â craft brewery in a church(!)</li><li>Haarlemmerhout â oldest public park in Netherlands</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">💡 Local Tips</h4><ul>
-                <li>Supermarkets: Albert Heijn for groceries &amp; snacks</li><li>Haarlem to Amsterdam: 15 min by train (€4)</li><li>Bike hire available at Haarlem station</li>
+              <div class="detail-box"><h4 class="blue">ð¡ Local Tips</h4><ul>
+                <li>Supermarkets: Albert Heijn for groceries &amp; snacks</li><li>Haarlem to Amsterdam: 15 min by train (â¬4)</li><li>Bike hire available at Haarlem station</li>
               </ul></div>
             </div>
           </div>
@@ -500,23 +579,23 @@
 
         <li class="step" data-id="2-4">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🌆</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð</div>
             <div class="step-content">
-              <div class="step-time">15:00 – 19:00</div>
+              <div class="step-time">15:00 â 19:00</div>
               <div class="step-title">Explore Haarlem Old Town</div>
               <div class="step-sub">Canals, Grote Kerk, Jopenkerk brewery, markets</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Haarlem is endlessly walkable. The Grote Kerk (St Bavo) dominates the skyline — Mozart played its organ as a child. The Jopenkerk craft brewery inside a converted church is unmissable for a late afternoon drink.</p>
+            <p class="detail-desc">Haarlem is endlessly walkable. The Grote Kerk (St Bavo) dominates the skyline â Mozart played its organ as a child. The Jopenkerk craft brewery inside a converted church is unmissable for a late afternoon drink.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="mint">🍺 Jopenkerk Tips</h4><ul>
-                <li>Order the Jacobus Pils — their flagship</li><li>Sit in the mezzanine for cathedral views</li><li>Book a table if going on a weekend evening</li>
+              <div class="detail-box"><h4 class="mint">ðº Jopenkerk Tips</h4><ul>
+                <li>Order the Jacobus Pils â their flagship</li><li>Sit in the mezzanine for cathedral views</li><li>Book a table if going on a weekend evening</li>
               </ul></div>
-              <div class="detail-box"><h4 class="rose">🎨 Art &amp; Culture</h4><ul>
-                <li>Teylers Museum — oldest in Netherlands (1778)</li><li>Street art tour around Raamstraat area</li><li>Corrie ten Boom House — moving WWII story</li>
+              <div class="detail-box"><h4 class="rose">ð¨ Art &amp; Culture</h4><ul>
+                <li>Teylers Museum â oldest in Netherlands (1778)</li><li>Street art tour around Raamstraat area</li><li>Corrie ten Boom House â moving WWII story</li>
               </ul></div>
             </div>
           </div>
@@ -524,23 +603,23 @@
 
         <li class="step" data-id="2-5">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🍽</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð½</div>
             <div class="step-content">
               <div class="step-time">19:30</div>
               <div class="step-title">Dinner in Haarlem</div>
-              <div class="step-sub">Pick your spot — suggestions inside</div>
+              <div class="step-sub">Pick your spot â suggestions inside</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Haarlem has a fantastic restaurant scene. The Kleine Houtstraat and Gierstraat streets are packed with great options. Shirley loves good food but not crazy expensive — these are perfect.</p>
+            <p class="detail-desc">Haarlem has a fantastic restaurant scene. The Kleine Houtstraat and Gierstraat streets are packed with great options. Shirley loves good food but not crazy expensive â these are perfect.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🌟 Shirley-Approved Picks</h4><ul>
-                <li>ML — modern Dutch, great value set menus</li><li>Specktakel — Dutch classics in cozy setting</li><li>Jacobus Pieck — hearty, popular, good veggie options</li><li>De Lachende Javaan — Indonesian rijsttafel (feast!)</li>
+              <div class="detail-box"><h4 class="gold">ð Shirley-Approved Picks</h4><ul>
+                <li>ML â modern Dutch, great value set menus</li><li>Specktakel â Dutch classics in cozy setting</li><li>Jacobus Pieck â hearty, popular, good veggie options</li><li>De Lachende Javaan â Indonesian rijsttafel (feast!)</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">💰 Budget Guide</h4><ul>
-                <li>Starter + main + drink: ~€35–50pp</li><li>Most places accept card (Maestro/Visa)</li><li>Tip isn't expected but 10% is appreciated</li>
+              <div class="detail-box"><h4 class="blue">ð° Budget Guide</h4><ul>
+                <li>Starter + main + drink: ~â¬35â50pp</li><li>Most places accept card (Maestro/Visa)</li><li>Tip isn't expected but 10% is appreciated</li>
               </ul></div>
             </div>
           </div>
@@ -563,19 +642,19 @@
       </div>
       <div class="day-info">
         <div class="day-num">Day 3</div>
-        <div class="day-title">Amsterdam Day Trip 🚲</div>
+        <div class="day-title">Amsterdam Day Trip ð²</div>
         <div class="day-date">Wednesday, 27 May 2026</div>
       </div>
-      <div class="day-flags">🇳🇱 🎨</div>
-      <button class="day-toggle">▼</button>
+      <div class="day-flags">ð³ð± ð¨</div>
+      <button class="day-toggle">â¼</button>
     </div>
     <div class="day-body">
       <div class="spend-bar">
         <span>Pre-booked:</span>
-        <span class="spend-prepaid">🎨 Rijksmuseum €50 (2 tickets)</span>
+        <span class="spend-prepaid">ð¨ Rijksmuseum â¬50 (2 tickets)</span>
         <span class="spend-sep">|</span>
         <div class="spend-extra-wrap">
-          <label>Day extras £</label>
+          <label>Day extras Â£</label>
           <input class="spend-input" type="number" id="extra3" placeholder="0" oninput="updateTotal()">
         </div>
       </div>
@@ -583,22 +662,22 @@
 
         <li class="step" data-id="3-1">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🚂</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð</div>
             <div class="step-content">
               <div class="step-time">09:00</div>
-              <div class="step-title">Train: Haarlem → Amsterdam Centraal</div>
-              <div class="step-sub">15 min · €4 each · buy at station or OV-chip</div>
+              <div class="step-title">Train: Haarlem â Amsterdam Centraal</div>
+              <div class="step-sub">15 min Â· â¬4 each Â· buy at station or OV-chip</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
             <p class="detail-desc">Haarlem station is one of the most beautiful railway stations in the Netherlands. Trains run every 15 minutes. Buy single tickets at the yellow NS machines (card accepted) or tap with a bank card on the OV reader.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🎫 Ticket Tips</h4><ul>
-                <li>NS.nl app — buy tickets on phone</li><li>Day return is cheapest option</li><li>Validate ticket before boarding (yellow scanner)</li><li>Journey time: exactly 15 mins</li>
+              <div class="detail-box"><h4 class="gold">ð« Ticket Tips</h4><ul>
+                <li>NS.nl app â buy tickets on phone</li><li>Day return is cheapest option</li><li>Validate ticket before boarding (yellow scanner)</li><li>Journey time: exactly 15 mins</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">🚉 Amsterdam Centraal</h4><ul>
+              <div class="detail-box"><h4 class="blue">ð Amsterdam Centraal</h4><ul>
                 <li>Stunning Gothic/Renaissance building (1889)</li><li>Leave from here for canal boats &amp; bikes</li><li>Free luggage storage lockers at station</li>
               </ul></div>
             </div>
@@ -607,23 +686,23 @@
 
         <li class="step" data-id="3-2">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🚲</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð²</div>
             <div class="step-content">
               <div class="step-time">09:30</div>
               <div class="step-title">Hire Bikes &amp; Canal Ride</div>
-              <div class="step-sub">MacBike or Star Bikes near Centraal · ~€12/day</div>
+              <div class="step-sub">MacBike or Star Bikes near Centraal Â· ~â¬12/day</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
             <p class="detail-desc">Amsterdam is built for cycling. Hiring bikes for the day is the absolute best way to see the city like a local. Ride the canal rings, through the Jordaan neighbourhood, past the Heineken Experience and down to Museum Square.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🚲 Cycling Survival Guide</h4><ul>
-                <li>Always use the dedicated bike lanes (red asphalt)</li><li>Bell = your best friend — use it constantly</li><li>Lock bike with BOTH locks provided at all times</li><li>Pedestrians have priority at crossings</li>
+              <div class="detail-box"><h4 class="gold">ð² Cycling Survival Guide</h4><ul>
+                <li>Always use the dedicated bike lanes (red asphalt)</li><li>Bell = your best friend â use it constantly</li><li>Lock bike with BOTH locks provided at all times</li><li>Pedestrians have priority at crossings</li>
               </ul></div>
-              <div class="detail-box"><h4 class="mint">🗺 Route Ideas</h4><ul>
-                <li>Jordaan → Anne Frank House area → Vondelpark</li><li>Prinsengracht canal all the way south</li><li>Museumplein → Rijksmuseum → Albert Cuyp market</li>
+              <div class="detail-box"><h4 class="mint">ðº Route Ideas</h4><ul>
+                <li>Jordaan â Anne Frank House area â Vondelpark</li><li>Prinsengracht canal all the way south</li><li>Museumplein â Rijksmuseum â Albert Cuyp market</li>
               </ul></div>
             </div>
           </div>
@@ -631,23 +710,23 @@
 
         <li class="step" data-id="3-3">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🎨</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð¨</div>
             <div class="step-content">
-              <div class="step-time">11:00 – 14:00</div>
-              <div class="step-title">Rijksmuseum — Pre-Booked Entry</div>
-              <div class="step-sub">Tickets pre-paid · €50 · show email QR code at door</div>
+              <div class="step-time">11:00 â 14:00</div>
+              <div class="step-title">Rijksmuseum â Pre-Booked Entry</div>
+              <div class="step-sub">Tickets pre-paid Â· â¬50 Â· show email QR code at door</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">The Netherlands' greatest museum houses Rembrandt's Night Watch and Vermeer's Milkmaid among 8,000 masterpieces. Your pre-booked tickets mean you skip the 90-min queue. Allow 2–3 hours minimum.</p>
+            <p class="detail-desc">The Netherlands' greatest museum houses Rembrandt's Night Watch and Vermeer's Milkmaid among 8,000 masterpieces. Your pre-booked tickets mean you skip the 90-min queue. Allow 2â3 hours minimum.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🖼 Must-See Works</h4><ul>
-                <li>The Night Watch — Rembrandt (1642) — enormous!</li><li>The Milkmaid — Vermeer (1657–1658)</li><li>Merry Drinker — Frans Hals</li><li>Room 2.22 — Dutch Golden Age gallery</li>
+              <div class="detail-box"><h4 class="gold">ð¼ Must-See Works</h4><ul>
+                <li>The Night Watch â Rembrandt (1642) â enormous!</li><li>The Milkmaid â Vermeer (1657â1658)</li><li>Merry Drinker â Frans Hals</li><li>Room 2.22 â Dutch Golden Age gallery</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">📋 Practical Tips</h4><ul>
-                <li>Show QR code from booking confirmation email</li><li>Audio guide available (app or desk)</li><li>Museum café has good lunch — slightly pricey</li><li>Coat check for bags over 30x30cm</li>
+              <div class="detail-box"><h4 class="blue">ð Practical Tips</h4><ul>
+                <li>Show QR code from booking confirmation email</li><li>Audio guide available (app or desk)</li><li>Museum cafÃ© has good lunch â slightly pricey</li><li>Coat check for bags over 30x30cm</li>
               </ul></div>
             </div>
           </div>
@@ -655,23 +734,23 @@
 
         <li class="step" data-id="3-4">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🍟</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð</div>
             <div class="step-content">
               <div class="step-time">14:00</div>
               <div class="step-title">Lunch &amp; Museumplein Picnic Area</div>
-              <div class="step-sub">I amsterdam sign · FEBO or Vondelpark food carts</div>
+              <div class="step-sub">I amsterdam sign Â· FEBO or Vondelpark food carts</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Grab Dutch street food and sit on the grass at Museumplein. The giant I amsterdam letters are gone from here (moved to Schiphol area) but the square is still iconic. FEBO is a Dutch institution — vending machine deep-fried snacks!</p>
+            <p class="detail-desc">Grab Dutch street food and sit on the grass at Museumplein. The giant I amsterdam letters are gone from here (moved to Schiphol area) but the square is still iconic. FEBO is a Dutch institution â vending machine deep-fried snacks!</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🍟 Dutch Street Food</h4><ul>
-                <li>Stroopwafel — fresh from street cart is 100x better</li><li>Haring (herring) with onions &amp; pickles</li><li>Bitterballen — deep-fried beef ragù bites</li><li>Poffertjes — mini fluffy pancakes with butter</li>
+              <div class="detail-box"><h4 class="gold">ð Dutch Street Food</h4><ul>
+                <li>Stroopwafel â fresh from street cart is 100x better</li><li>Haring (herring) with onions &amp; pickles</li><li>Bitterballen â deep-fried beef ragÃ¹ bites</li><li>Poffertjes â mini fluffy pancakes with butter</li>
               </ul></div>
-              <div class="detail-box"><h4 class="mint">🌿 Vondelpark</h4><ul>
-                <li>5-min walk from Rijksmuseum</li><li>Amsterdam's Central Park — great for a stroll</li><li>Free outdoor concerts in summer</li>
+              <div class="detail-box"><h4 class="mint">ð¿ Vondelpark</h4><ul>
+                <li>5-min walk from Rijksmuseum</li><li>Amsterdam's Central Park â great for a stroll</li><li>Free outdoor concerts in summer</li>
               </ul></div>
             </div>
           </div>
@@ -679,23 +758,23 @@
 
         <li class="step" data-id="3-5">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🛶</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð¶</div>
             <div class="step-content">
               <div class="step-time">15:30</div>
               <div class="step-title">Canal Boat or Free Afternoon Explore</div>
-              <div class="step-sub">Anne Frank House area · Jordaan · or canal boat tour</div>
-             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+              <div class="step-sub">Anne Frank House area Â· Jordaan Â· or canal boat tour</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">The Jordaan neighbourhood (west of Prinsengracht) is the most charming part of Amsterdam — tiny alleys, independent shops, brown cafés. Or take a 75-minute canal boat tour from near Centraal Station for a completely different perspective.</p>
+            <p class="detail-desc">The Jordaan neighbourhood (west of Prinsengracht) is the most charming part of Amsterdam â tiny alleys, independent shops, brown cafÃ©s. Or take a 75-minute canal boat tour from near Centraal Station for a completely different perspective.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">⛵ Canal Boat Tips</h4><ul>
-                <li>Blue Boat Company — good value (~€18pp)</li><li>Some boats allow drinks on board</li><li>Evening canal tours are magical with lit bridges</li>
+              <div class="detail-box"><h4 class="gold">âµ Canal Boat Tips</h4><ul>
+                <li>Blue Boat Company â good value (~â¬18pp)</li><li>Some boats allow drinks on board</li><li>Evening canal tours are magical with lit bridges</li>
               </ul></div>
-              <div class="detail-box"><h4 class="rose">🏘 Jordaan Picks</h4><ul>
-                <li>Noordermarkt (Sat market — check if running)</li><li>Winkel 43 — famous apple cake</li><li>Brouwerij 't IJ brewery in a windmill!</li>
+              <div class="detail-box"><h4 class="rose">ð Jordaan Picks</h4><ul>
+                <li>Noordermarkt (Sat market â check if running)</li><li>Winkel 43 â famous apple cake</li><li>Brouwerij 't IJ brewery in a windmill!</li>
               </ul></div>
             </div>
           </div>
@@ -703,23 +782,23 @@
 
         <li class="step" data-id="3-6">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🚂</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð</div>
             <div class="step-content">
               <div class="step-time">19:00</div>
               <div class="step-title">Train back to Haarlem</div>
-              <div class="step-sub">Return journey · 15 min · dinner in Haarlem</div>
+              <div class="step-sub">Return journey Â· 15 min Â· dinner in Haarlem</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Head back for a relaxed evening in Haarlem. Consider dinner at Jopenkerk brewery or one of the Kleine Houtstraat spots you didn't try yesterday. An early-ish night — you have the ferry home tomorrow!</p>
+            <p class="detail-desc">Head back for a relaxed evening in Haarlem. Consider dinner at Jopenkerk brewery or one of the Kleine Houtstraat spots you didn't try yesterday. An early-ish night â you have the ferry home tomorrow!</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🌙 Evening Options</h4><ul>
-                <li>Jopenkerk brewery dinner — book ahead!</li><li>Stroll Haarlem by night — beautifully lit</li><li>Pick up Dutch souvenirs on Grote Houtstraat</li>
+              <div class="detail-box"><h4 class="gold">ð Evening Options</h4><ul>
+                <li>Jopenkerk brewery dinner â book ahead!</li><li>Stroll Haarlem by night â beautifully lit</li><li>Pick up Dutch souvenirs on Grote Houtstraat</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">📦 Pack Tonight</h4><ul>
-                <li>Check-out tomorrow — pack tonight</li><li>Leave time in morning for parking to ferry</li><li>Chocolate souvenirs? Keep cool in car boot</li>
+              <div class="detail-box"><h4 class="blue">ð¦ Pack Tonight</h4><ul>
+                <li>Check-out tomorrow â pack tonight</li><li>Leave time in morning for parking to ferry</li><li>Chocolate souvenirs? Keep cool in car boot</li>
               </ul></div>
             </div>
           </div>
@@ -742,19 +821,19 @@
       </div>
       <div class="day-info">
         <div class="day-num">Day 4</div>
-        <div class="day-title">Haarlem → Calais → Dover → Home 🏠</div>
+        <div class="day-title">Haarlem â Calais â Dover â Home ð </div>
         <div class="day-date">Thursday, 28 May 2026</div>
       </div>
-      <div class="day-flags">🇳🇱 → ⛴ → 🇬🇧</div>
-      <button class="day-toggle">▼</button>
+      <div class="day-flags">ð³ð± â â´ â ð¬ð§</div>
+      <button class="day-toggle">â¼</button>
     </div>
     <div class="day-body">
       <div class="spend-bar">
         <span>Pre-booked:</span>
-        <span class="spend-prepaid">⛴ Return Ferry (incl. in bundle)</span>
+        <span class="spend-prepaid">â´ Return Ferry (incl. in bundle)</span>
         <span class="spend-sep">|</span>
         <div class="spend-extra-wrap">
-          <label>Day extras £</label>
+          <label>Day extras Â£</label>
           <input class="spend-input" type="number" id="extra4" placeholder="0" oninput="updateTotal()">
         </div>
       </div>
@@ -762,23 +841,23 @@
 
         <li class="step" data-id="4-1">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🌅</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð</div>
             <div class="step-content">
               <div class="step-time">08:00</div>
               <div class="step-title">Checkout &amp; Final Haarlem Coffee</div>
-              <div class="step-sub">Leave apartment clean · keys as instructed</div>
+              <div class="step-sub">Leave apartment clean Â· keys as instructed</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
             <p class="detail-desc">A bittersweet morning. Do a final sweep of the apartment, leave keys as per host instructions, and grab a proper coffee for the road. You've got a decent drive ahead but the ferry crossing is a nice mid-journey break.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">📋 Checkout Checklist</h4><ul>
-                <li>All chargers &amp; cables packed</li><li>Leave keys as host instructed</li><li>Windows closed, lights off, bins emptied</li><li>Leave a nice review after — hosts love it!</li>
+              <div class="detail-box"><h4 class="gold">ð Checkout Checklist</h4><ul>
+                <li>All chargers &amp; cables packed</li><li>Leave keys as host instructed</li><li>Windows closed, lights off, bins emptied</li><li>Leave a nice review after â hosts love it!</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">☕ Final Caffeine Fix</h4><ul>
-                <li>Coffee Lovers — near Grote Markt, excellent</li><li>Albert Heijn grab-and-go if in a rush</li><li>Fill car fuel before leaving Haarlem</li>
+              <div class="detail-box"><h4 class="blue">â Final Caffeine Fix</h4><ul>
+                <li>Coffee Lovers â near Grote Markt, excellent</li><li>Albert Heijn grab-and-go if in a rush</li><li>Fill car fuel before leaving Haarlem</li>
               </ul></div>
             </div>
           </div>
@@ -786,23 +865,23 @@
 
         <li class="step" data-id="4-2">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🚗</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð</div>
             <div class="step-content">
               <div class="step-time">08:30</div>
-              <div class="step-title">Drive: Haarlem → Calais</div>
-              <div class="step-sub">~3h · 310km · via A4/E19 through Belgium</div>
+              <div class="step-title">Drive: Haarlem â Calais</div>
+              <div class="step-sub">~3h Â· 310km Â· via A4/E19 through Belgium</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Reverse of Tuesday's drive. Head south through Rotterdam, over the Westerscheldetunnel, through Belgium and back to Calais. P&O check-in at Calais is straightforward — follow port signs.</p>
+            <p class="detail-desc">Reverse of Tuesday's drive. Head south through Rotterdam, over the Westerscheldetunnel, through Belgium and back to Calais. P&O check-in at Calais is straightforward â follow port signs.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🛣 Drive Notes</h4><ul>
-                <li>Westerscheldetunnel toll ~€5 (euros or card)</li><li>E40 through Belgium — same as coming</li><li>French roads around Calais — follow Port signs</li><li>Arrive Calais port 45 min before departure</li>
+              <div class="detail-box"><h4 class="gold">ð£ Drive Notes</h4><ul>
+                <li>Westerscheldetunnel toll ~â¬5 (euros or card)</li><li>E40 through Belgium â same as coming</li><li>French roads around Calais â follow Port signs</li><li>Arrive Calais port 45 min before departure</li>
               </ul></div>
-              <div class="detail-box"><h4 class="mint">⛽ Fuel Tip</h4><ul>
-                <li>Fill up in Belgium — French fuel pricier</li><li>E10 is standard unleaded across continent</li><li>Bring any leftover snacks for the journey</li>
+              <div class="detail-box"><h4 class="mint">â½ Fuel Tip</h4><ul>
+                <li>Fill up in Belgium â French fuel pricier</li><li>E10 is standard unleaded across continent</li><li>Bring any leftover snacks for the journey</li>
               </ul></div>
             </div>
           </div>
@@ -810,23 +889,23 @@
 
         <li class="step" data-id="4-3">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">⛴</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">â´</div>
             <div class="step-content">
               <div class="step-time">~13:30</div>
-              <div class="step-title">P&O Ferry: Calais → Dover</div>
-              <div class="step-sub">Return crossing · ~90 min · booking ref in email</div>
+              <div class="step-title">P&O Ferry: Calais â Dover</div>
+              <div class="step-sub">Return crossing Â· ~90 min Â· booking ref in email</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">The return crossing — time to reflect on an amazing trip! Get a last French/Belgian treat from the onboard shop, swap stories over coffee, and watch the White Cliffs appear on the horizon. Welcome home.</p>
+            <p class="detail-desc">The return crossing â time to reflect on an amazing trip! Get a last French/Belgian treat from the onboard shop, swap stories over coffee, and watch the White Cliffs appear on the horizon. Welcome home.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🛳 Return Crossing</h4><ul>
-                <li>UK passport control before boarding (in Calais)</li><li>Clocks go back 1 hour — UK is GMT+1 in May (BST)</li><li>No wait at Dover immigration — you're back in the UK</li>
+              <div class="detail-box"><h4 class="gold">ð³ Return Crossing</h4><ul>
+                <li>UK passport control before boarding (in Calais)</li><li>Clocks go back 1 hour â UK is GMT+1 in May (BST)</li><li>No wait at Dover immigration â you're back in the UK</li>
               </ul></div>
-              <div class="detail-box"><h4 class="rose">🎉 Celebrate!</h4><ul>
-                <li>Buy duty-free chocolates &amp; wine on board</li><li>Toast the trip with a G&T from the bar</li><li>White Cliffs of Dover — photograph them for the album</li>
+              <div class="detail-box"><h4 class="rose">ð Celebrate!</h4><ul>
+                <li>Buy duty-free chocolates &amp; wine on board</li><li>Toast the trip with a G&T from the bar</li><li>White Cliffs of Dover â photograph them for the album</li>
               </ul></div>
             </div>
           </div>
@@ -834,23 +913,23 @@
 
         <li class="step" data-id="4-4">
           <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🏠</div>
+            <div class="step-check">â</div>
+            <div class="step-icon">ð </div>
             <div class="step-content">
               <div class="step-time">~17:00</div>
-              <div class="step-title">Drive home: Dover → Burnham</div>
-              <div class="step-sub">~2hr · A2/M25/M4 · adventure complete!</div>
+              <div class="step-title">Drive home: Dover â Burnham</div>
+              <div class="step-sub">~2hr Â· A2/M25/M4 Â· adventure complete!</div>
             </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Info</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Last leg home through the familiar English countryside. M25 may have traffic around 5–6pm — consider stopping somewhere nice for dinner rather than sitting in it. Burnham awaits with a proper cup of tea!</p>
+            <p class="detail-desc">Last leg home through the familiar English countryside. M25 may have traffic around 5â6pm â consider stopping somewhere nice for dinner rather than sitting in it. Burnham awaits with a proper cup of tea!</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🍵 Homecoming</h4><ul>
-                <li>Stop at Clacket Lane services for tea &amp; rest</li><li>Or beat M25 traffic — leave Dover by 16:00</li><li>Put the kettle on — nothing beats a homecoming brew</li>
+              <div class="detail-box"><h4 class="gold">ðµ Homecoming</h4><ul>
+                <li>Stop at Clacket Lane services for tea &amp; rest</li><li>Or beat M25 traffic â leave Dover by 16:00</li><li>Put the kettle on â nothing beats a homecoming brew</li>
               </ul></div>
-              <div class="detail-box"><h4 class="blue">📸 After the Trip</h4><ul>
-                <li>Back up all photos tonight!</li><li>Leave reviews for hosts &amp; restaurants</li><li>Start planning VS27? 😉</li>
+              <div class="detail-box"><h4 class="blue">ð¸ After the Trip</h4><ul>
+                <li>Back up all photos tonight!</li><li>Leave reviews for hosts &amp; restaurants</li><li>Start planning VS27? ð</li>
               </ul></div>
             </div>
           </div>
@@ -862,50 +941,50 @@
 
   <!-- SPEND SUMMARY -->
   <div class="spend-section">
-    <h2>💰 Trip Spend Tracker</h2>
+    <h2>ð° Trip Spend Tracker</h2>
     <div class="spend-row">
-      <span>⛴ P&amp;O Ferry (both ways, car + 2 pax)</span>
-      <span class="amt green">£234.00</span>
+      <span>â´ P&amp;O Ferry (both ways, car + 2 pax)</span>
+      <span class="amt green">Â£234.00</span>
     </div>
     <div class="spend-row">
-      <span>🏨 B&amp;B Huis 'T Schaep, Bruges (1 night, breakfast incl.)</span>
-      <span class="amt green">£155.00</span>
+      <span>ð¨ B&amp;B Huis 'T Schaep, Bruges (1 night, breakfast incl.)</span>
+      <span class="amt green">Â£155.00</span>
     </div>
     <div class="spend-row">
-      <span>🏠 Haarlem Studio (2 nights)</span>
-      <span class="amt green">£230.09</span>
+      <span>ð  Haarlem Studio (2 nights)</span>
+      <span class="amt green">Â£230.09</span>
     </div>
     <div class="spend-row">
-      <span>🎨 Rijksmuseum (2 tickets)</span>
-      <span class="amt green">€50.00 (~£43)</span>
+      <span>ð¨ Rijksmuseum (2 tickets)</span>
+      <span class="amt green">â¬50.00 (~Â£43)</span>
     </div>
     <div class="spend-row">
-      <span>📅 Day 1 extras (food, fuel, parking)</span>
-      <span class="amt" id="disp1">£0</span>
+      <span>ð Day 1 extras (food, fuel, parking)</span>
+      <span class="amt" id="disp1">Â£0</span>
     </div>
     <div class="spend-row">
-      <span>📅 Day 2 extras (food, fuel, toll)</span>
-      <span class="amt" id="disp2">£0</span>
+      <span>ð Day 2 extras (food, fuel, toll)</span>
+      <span class="amt" id="disp2">Â£0</span>
     </div>
     <div class="spend-row">
-      <span>📅 Day 3 extras (bikes, trains, food)</span>
-      <span class="amt" id="disp3">£0</span>
+      <span>ð Day 3 extras (bikes, trains, food)</span>
+      <span class="amt" id="disp3">Â£0</span>
     </div>
     <div class="spend-row">
-      <span>📅 Day 4 extras (fuel, food, duty-free)</span>
-      <span class="amt" id="disp4">£0</span>
+      <span>ð Day 4 extras (fuel, food, duty-free)</span>
+      <span class="amt" id="disp4">Â£0</span>
     </div>
     <div class="spend-row total">
-      <span>🏆 Grand Total</span>
-      <span class="amt gold" id="grand-total">£662 pre-paid</span>
+      <span>ð Grand Total</span>
+      <span class="amt gold" id="grand-total">Â£662 pre-paid</span>
     </div>
   </div>
 
 </div>
 
 <footer>
-  Made with ❤️ for Valur &amp; Shirley · VS26 Road Trip Adventure<br>
-  <span>🌟</span> May 25–28, 2026 · England · Belgium · Netherlands <span>🌟</span>
+  Made with â¤ï¸ for Valur &amp; Shirley Â· VS26 Road Trip Adventure<br>
+  <span>ð</span> May 25â28, 2026 Â· England Â· Belgium Â· Netherlands <span>ð</span>
 </footer>
 
 <script>
@@ -967,7 +1046,6 @@
     // close all in same list
     btn.closest('.steps').querySelectorAll('.step.open').forEach(s=>s.classList.remove('open'));
     if(!wasOpen) step.classList.add('open');
-    btn.textContent = step.classList.contains('open') ? 'Close' : 'Details';
   }
 
   function toggleDay(id){
@@ -1000,14 +1078,14 @@
     const e2 = parseFloat(document.getElementById('extra2').value)||0;
     const e3 = parseFloat(document.getElementById('extra3').value)||0;
     const e4 = parseFloat(document.getElementById('extra4').value)||0;
-    document.getElementById('disp1').textContent = `£${e1.toFixed(0)}`;
-    document.getElementById('disp2').textContent = `£${e2.toFixed(0)}`;
-    document.getElementById('disp3').textContent = `£${e3.toFixed(0)}`;
-    document.getElementById('disp4').textContent = `£${e4.toFixed(0)}`;
+    document.getElementById('disp1').textContent = `Â£${e1.toFixed(0)}`;
+    document.getElementById('disp2').textContent = `Â£${e2.toFixed(0)}`;
+    document.getElementById('disp3').textContent = `Â£${e3.toFixed(0)}`;
+    document.getElementById('disp4').textContent = `Â£${e4.toFixed(0)}`;
     const preBooked = 234 + 155 + 230.09 + 43; // ferry + bruges hotel + haarlem + rijksmuseum approx GBP
     const extras = e1+e2+e3+e4;
     const total = preBooked + extras;
-    document.getElementById('grand-total').textContent = `£${total.toFixed(0)}`;
+    document.getElementById('grand-total').textContent = `Â£${total.toFixed(0)}`;
     saveState();
   }
 
