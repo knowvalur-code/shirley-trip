@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netherlands Trip — Shirley's Picks</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #080E1A;
+  color: #F8FAFC;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.progress-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  background: #1E293B; z-index: 100;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38BDF8, #818CF8);
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+
+.hero {
+  background: linear-gradient(160deg, #0C3B5E 0%, #1a1060 40%, #080E1A 100%);
+  padding: 52px 24px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 340px; height: 340px;
+  background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(129,140,248,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(56,189,248,0.12);
+  border: 1px solid rgba(56,189,248,0.25);
+  color: #38BDF8;
+  padding: 5px 14px; border-radius: 100px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 34px; font-weight: 800; line-height: 1.15;
+  letter-spacing: -0.03em; margin-bottom: 10px;
+}
+.hero h1 .gradient {
+  background: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  color: #64748B; font-size: 14px; line-height: 1.5; margin-bottom: 32px;
+}
+.hero-sub strong { color: #94A3B8; }
+
+.route-wrap { overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.route-wrap::-webkit-scrollbar { display: none; }
+.route {
+  display: flex; align-items: flex-start;
+  min-width: max-content; gap: 0; padding: 4px 0;
+}
+.route-stop {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 72px; position: relative;
+}
+.route-stop:not(:last-child)::after {
+  content: '';
+  position: absolute; top: 20px; left: 50%; width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(56,189,248,0.6), rgba(56,189,248,0.15));
+}
+.route-dot {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #0369A1, #4F46E5);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; margin-bottom: 8px;
+  box-shadow: 0 0 24px rgba(14,165,233,0.35);
+  position: relative; z-index: 1;
+}
+.route-name { font-size: 11px; color: #94A3B8; font-weight: 600; text-align: center; }
+.route-date { font-size: 10px; color: #38BDF8; text-align: center; margin-top: 2px; font-weight: 700; letter-spacing: 0.02em; }
+
+.content { padding: 28px 16px 120px; max-width: 560px; margin: 0 auto; }
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #38BDF8; margin-bottom: 6px; }
+.section-title { font-size: 22px; font-weight: 800; color: #F1F5F9; margin-bottom: 4px; }
+.section-hint { font-size: 13px; color: #475569; margin-bottom: 24px; }
+
+.q-card { background: #111827; border: 1px solid #1E293B; border-radius: 20px; padding: 20px; margin-bottom: 14px; transition: border-color 0.3s; }
+.q-card.has-error { border-color: #EF4444; animation: shake 0.4s ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+
+.q-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.q-num { width: 30px; height: 30px; flex-shrink: 0; background: linear-gradient(135deg, #0EA5E9, #6366F1); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; margin-top: 1px; }
+.q-title { font-size: 15px; font-weight: 700; color: #F1F5F9; line-height: 1.35; }
+.q-sub { font-size: 12px; color: #475569; margin-top: 3px; }
+
+.options { display: flex; flex-direction: column; gap: 9px; }
+.option { display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; background: #0A0F1A; border: 1.5px solid #1E293B; border-radius: 14px; cursor: pointer; transition: all 0.18s ease; -webkit-tap-highlight-color: transparent; user-select: none; }
+.option:active { transform: scale(0.97); }
+.option.selected { background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(99,102,241,0.1)); border-color: #38BDF8; }
+.o-radio { width: 20px; height: 20px; flex-shrink: 0; border: 2px solid #1E293B; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.18s ease; margin-top: 2px; }
+.option.selected .o-radio { border-color: #38BDF8; background: #38BDF8; }
+.option.selected .o-radio::after { content: ''; width: 7px; height: 7px; background: white; border-radius: 50%; }
+.o-body { flex: 1; }
+.o-label { font-size: 14px; font-weight: 600; color: #CBD5E1; line-height: 1.3; }
+.option.selected .o-label { color: #38BDF8; }
+.o-desc { font-size: 12px; color: #475569; margin-top: 3px; line-height: 1.45; }
+.o-tag { display: inline-block; background: rgba(251,191,36,0.12); color: #FBBF24; padding: 2px 8px; border-radius: 100px; font-size: 10px; font-weight: 700; margin-top: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+.o-tag.green { background: rgba(74,222,128,0.12); color: #4ADE80; }
+.o-tag.purple { background: rgba(167,139,250,0.12); color: #A78BFA; }
+
+.cta-wrap { position: fixed; bottom: 0; left: 0; right: 0; padding: 20px 20px 32px; background: linear-gradient(to top, #080E1A 55%, transparent); pointer-events: none; }
+.cta-btn { width: 100%; max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 24px; background: linear-gradient(135deg, #0EA5E9, #6366F1); color: white; border: none; border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 40px rgba(14,165,233,0.3); transition: all 0.2s; pointer-events: all; }
+.cta-btn:active { transform: scale(0.97); }
+.cta-count { font-size: 12px; text-align: center; color: #334155; margin-top: 8px; pointer-events: all; }
+
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
+.overlay.open { display: flex; }
+.sheet { background: #111827; border-radius: 26px 26px 0 0; border-top: 1px solid #1E293B; padding: 12px 24px 48px; width: 100%; max-width: 560px; animation: slideUp 0.3s cubic-bezier(0.32,0.72,0,1); }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-handle { width: 36px; height: 4px; background: #1E293B; border-radius: 100px; margin: 0 auto 24px; }
+.sheet h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+.sheet-sub { font-size: 13px; color: #475569; margin-bottom: 18px; }
+.summary-box { background: #080E1A; border: 1px solid #1E293B; border-radius: 14px; padding: 16px; font-size: 13px; color: #94A3B8; line-height: 1.8; font-family: 'Courier New', monospace; white-space: pre-wrap; margin-bottom: 16px; }
+.copy-btn { width: 100%; padding: 15px; background: #38BDF8; color: #080E1A; border: none; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; transition: all 0.2s; }
+.copy-btn:active { transform: scale(0.98); }
+.copy-btn.copied { background: #4ADE80; }
+.back-btn { width: 100%; padding: 14px; background: transparent; color: #475569; border: 1px solid #1E293B; border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.copied-msg { text-align: center; color: #4ADE80; font-size: 13px; font-weight: 600; margin-top: 10px; opacity: 0; transition: opacity 0.3s; }
+.copied-msg.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+<div class="hero">
+  <div class="hero-tag">🗺 May 25 to 28, 2026</div>
+  <h1>Netherlands Trip<br><span class="gradient">Your Picks, Shirley</span></h1>
+  <p class="hero-sub">5 taps. Valur books everything <strong>Saturday morning.</strong></p>
+  <div class="route-wrap">
+    <div class="route">
+      <div class="route-stop"><div class="route-dot">🏠</div><div class="route-name">Home</div><div class="route-date">Mon AM</div></div>
+      <div class="route-stop"><div class="route-dot">⛴</div><div class="route-name">Ferry</div><div class="route-date">Mon 25</div></div>
+      <div class="route-stop"><div class="route-dot">🏰</div><div class="route-name">Bruges</div><div class="route-date">Mon night</div></div>
+      <div class="route-stop"><div class="route-dot">🌷</div><div class="route-name">Haarlem</div><div class="route-date">Tue + Wed</div></div>
+      <div class="route-stop"><div class="route-dot">🚲</div><div class="route-name">Amsterdam</div><div class="route-date">Wed day</div></div>
+      <div class="route-stop"><div class="route-dot">🏠</div><div class="route-name">Home</div><div class="route-date">Thu PM</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="section-label">Your preferences</div>
+  <div class="section-title">Tap your choices below</div>
+  <div class="section-hint">All 5 questions. Takes 60 seconds. Valur gets a formatted summary at the end.</div>
+
+  <div class="q-card" id="card1">
+    <div class="q-head"><div class="q-num">1</div><div><div class="q-title">Where do you want to stay in Haarlem?</div><div class="q-sub">2 nights, Tue 26 and Wed 27 May</div></div></div>
+    <div class="options">
+      <div class="option" data-q="1" data-v="hotel" data-label="Budget hotel (ibis Styles / Bastion)" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Budget hotel</div><div class="o-desc">ibis Styles Haarlem or Bastion Hotel. Private room, great reviews, parking nearby. Clean, easy, reliable.</div><span class="o-tag">~£100 to £130 per night</span></div></div>
+      <div class="option" data-q="1" data-v="airbnb" data-label="Airbnb" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Airbnb</div><div class="o-desc">More homely, more privacy, feels more like you've actually moved in somewhere. Valur finds the best option.</div><span class="o-tag green">~£80 to £130 per night</span></div></div>
+      <div class="option" data-q="1" data-v="nopref" data-label="No preference — Valur decides" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">No preference</div><div class="o-desc">Whatever gives the best combo of price and location.</div></div></div>
+    </div>
+  </div>
+
+  <div class="q-card" id="card2">
+    <div class="q-head"><div class="q-num">2</div><div><div class="q-title">Ferry timing Monday morning</div><div class="q-sub">Earlier means more time in Bruges. Later means more sleep.</div></div></div>
+    <div class="options">
+      <div class="option" data-q="2" data-v="early" data-label="Early doors — leave home ~06:00" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Early doors 🌅</div><div class="o-desc">Leave home ~06:00, ferry ~09:00. In Bruges by early afternoon. Beats the bank holiday traffic completely.</div><span class="o-tag green">Recommended</span></div></div>
+      <div class="option" data-q="2" data-v="late" data-label="Relaxed start — leave home ~08:00" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Relaxed start ☕</div><div class="o-desc">Leave home ~08:00, ferry ~11:00. Arrive Bruges mid-afternoon. More sleep, more traffic risk on a bank holiday.</div></div></div>
+      <div class="option" data-q="2" data-v="nopref" data-label="No preference — Valur decides" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">No preference</div><div class="o-desc">Valur picks based on best ferry availability and price.</div></div></div>
+    </div>
+  </div>
+
+  <div class="q-card" id="card3">
+    <div class="q-head"><div class="q-num">3</div><div><div class="q-title">Amsterdam day vibe</div><div class="q-sub">Wednesday. 20 min train from Haarlem, ~€4 return.</div></div></div>
+    <div class="options">
+      <div class="option" data-q="3" data-v="anne" data-label="Anne Frank Museum + wandering" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Anne Frank Museum + wandering</div><div class="o-desc">Timed entry, Valur books in advance. Powerful and moving. Then just explore the canals and cafes.</div><span class="o-tag">~€16 per person</span></div></div>
+      <div class="option" data-q="3" data-v="rijks" data-label="Rijksmuseum + wandering" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Rijksmuseum + wandering</div><div class="o-desc">World class Dutch art. Stunning building. Book in advance. Then explore wherever feels good.</div><span class="o-tag purple">~€22.50 per person</span></div></div>
+      <div class="option" data-q="3" data-v="both" data-label="Both museums + wandering (full day)" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Both museums</div><div class="o-desc">Ambitious but doable. Morning Anne Frank, afternoon Rijksmuseum, evening wander and dinner.</div><span class="o-tag">Full day</span></div></div>
+      <div class="option" data-q="3" data-v="wander" data-label="Pure wander — no plan" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Pure wander — no plan</div><div class="o-desc">Canals, cafes, markets. See what looks interesting. No agenda.</div><span class="o-tag green">Most relaxed</span></div></div>
+    </div>
+  </div>
+
+  <div class="q-card" id="card4">
+    <div class="q-head"><div class="q-num">4</div><div><div class="q-title">Bruges dinner — Monday night</div><div class="q-sub">One night. Make it count.</div></div></div>
+    <div class="options">
+      <div class="option" data-q="4" data-v="belgian" data-label="Belgian classics — pre-booked" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Belgian classics, booked in advance</div><div class="o-desc">Mussels, frites, beef stew, proper local beer. Valur finds a great spot before you leave.</div><span class="o-tag green">Local favourite</span></div></div>
+      <div class="option" data-q="4" data-v="book" data-label="Let Valur book something good in advance" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Book something good in advance</div><div class="o-desc">Valur researches and picks the best option. No faff when you arrive tired from travelling.</div></div></div>
+      <div class="option" data-q="4" data-v="find" data-label="Find somewhere authentic on the night" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Find somewhere on the night</div><div class="o-desc">Wander the streets, see what looks good, trust your gut. Bruges is full of great spots.</div></div></div>
+    </div>
+  </div>
+
+  <div class="q-card" id="card5">
+    <div class="q-head"><div class="q-num">5</div><div><div class="q-title">Thursday return — how do you want to play it?</div><div class="q-sub">Haarlem to Calais is about 3 hours driving.</div></div></div>
+    <div class="options">
+      <div class="option" data-q="5" data-v="relax" data-label="Relaxed return — leave Haarlem ~14:00, home ~21:00" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Relaxed return 🌊</div><div class="o-desc">Morning at Zandvoort beach or slow Haarlem coffee. Leave ~14:00. Home around 21:00. Friday still protected.</div><span class="o-tag green">Recommended</span></div></div>
+      <div class="option" data-q="5" data-v="early" data-label="Earlier home — leave ~12:00, home ~19:00" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Earlier home</div><div class="o-desc">Skip the coast, drive straight after a slow morning. Home by ~19:00. More recovery time before the weekend.</div></div></div>
+      <div class="option" data-q="5" data-v="nopref" data-label="No preference — Valur decides" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">No preference</div><div class="o-desc">Valur books the best ferry slot and you work from that.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-wrap">
+  <button class="cta-btn" onclick="submit()">✅ Done — send my picks to Valur</button>
+  <div class="cta-count" id="ctaCount">0 of 5 answered</div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeSheet(event)">
+  <div class="sheet" id="sheet">
+    <div class="sheet-handle"></div>
+    <h3>Your picks 🎉</h3>
+    <p class="sheet-sub">Copy this and paste it into iMessage to Valur.</p>
+    <div class="summary-box" id="summaryBox"></div>
+    <button class="copy-btn" id="copyBtn" onclick="doCopy()">📱 Copy to paste in iMessage</button>
+    <button class="back-btn" onclick="closeSheet()">Go back and change something</button>
+    <div class="copied-msg" id="copiedMsg">Copied! Now paste it to Valur ✓</div>
+  </div>
+</div>
+
+<script>
+const answers = {};
+const labels = {};
+
+function pick(el) {
+  const q = el.dataset.q;
+  document.querySelectorAll(`[data-q="${q}"]`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[q] = el.dataset.v;
+  labels[q] = el.dataset.label;
+  document.getElementById('card' + q).classList.remove('has-error');
+  updateUI();
+}
+
+function updateUI() {
+  const done = Object.keys(answers).length;
+  document.getElementById('prog').style.width = (done / 5 * 100) + '%';
+  document.getElementById('ctaCount').textContent = done === 5 ? 'All done! Tap to see your summary.' : `${done} of 5 answered`;
+}
+
+function submit() {
+  const missing = [];
+  for (let i = 1; i <= 5; i++) { if (!answers[i]) missing.push(i); }
+  if (missing.length) {
+    const card = document.getElementById('card' + missing[0]);
+    card.classList.add('has-error');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => card.classList.remove('has-error'), 2000);
+    return;
+  }
+  const qNames = ['Haarlem stay', 'Ferry timing', 'Amsterdam day', 'Bruges dinner', 'Return timing'];
+  let msg = 'Hey! Here are my picks for the trip 🗺️\n\n';
+  for (let i = 1; i <= 5; i++) { msg += `${i}. ${qNames[i-1]}: ${labels[i]}\n`; }
+  msg += "\nBook it! Let's go 🎉";
+  document.getElementById('summaryBox').textContent = msg;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeSheet(e) {
+  if (!e || e.target === document.getElementById('overlay')) {
+    document.getElementById('overlay').classList.remove('open');
+    document.getElementById('copiedMsg').classList.remove('show');
+    document.getElementById('copyBtn').classList.remove('copied');
+    document.getElementById('copyBtn').textContent = '📱 Copy to paste in iMessage';
+  }
+}
+
+async function doCopy() {
+  const text = document.getElementById('summaryBox').textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+  const btn = document.getElementById('copyBtn');
+  btn.textContent = '✓ Copied!'; btn.classList.add('copied');
+  document.getElementById('copiedMsg').classList.add('show');
+}
+</script>
+</body>
+</html>
