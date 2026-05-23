@@ -223,128 +223,59 @@
           <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
-      <!-- Route line -->
       <path d="M60,80 Q120,60 180,90 Q210,105 240,100 Q300,85 360,100 Q420,115 480,80 Q520,60 555,80"
             stroke="#4a9eff" stroke-width="2" fill="none" stroke-dasharray="6,4" opacity="0.6" marker-end="url(#arr)"/>
-      <!-- Locations -->
-      <!-- Burnham -->
       <circle cx="60" cy="80" r="7" fill="#e8a020" filter="url(#glow)"/>
       <text x="60" y="68" text-anchor="middle" fill="#f5c842" font-size="9" font-weight="bold">🏠 Burnham</text>
-      <!-- Dover -->
       <circle cx="180" cy="90" r="5" fill="#4a9eff"/>
       <text x="180" y="106" text-anchor="middle" fill="#7a8aaa" font-size="8">⚓ Dover</text>
-      <!-- Calais -->
       <circle cx="240" cy="100" r="5" fill="#4a9eff"/>
       <text x="240" y="116" text-anchor="middle" fill="#7a8aaa" font-size="8">⚓ Calais</text>
-      <!-- Bruges -->
       <circle cx="340" cy="92" r="8" fill="#ff6b8a" filter="url(#glow)"/>
       <text x="340" y="80" text-anchor="middle" fill="#ff6b8a" font-size="9" font-weight="bold">🍺 Bruges</text>
-      <!-- Haarlem -->
       <circle cx="470" cy="78" r="8" fill="#3dd6ac" filter="url(#glow)"/>
       <text x="470" y="66" text-anchor="middle" fill="#3dd6ac" font-size="9" font-weight="bold">🌷 Haarlem</text>
-      <!-- Amsterdam -->
       <circle cx="555" cy="80" r="7" fill="#f5c842" filter="url(#glow)"/>
       <text x="555" y="68" text-anchor="middle" fill="#f5c842" font-size="9" font-weight="bold">🚲 Amsterdam</text>
-      <!-- Sea label -->
       <text x="210" y="140" text-anchor="middle" fill="#263354" font-size="11" font-style="italic">English Channel 🌊</text>
-      <!-- Distance labels -->
       <text x="130" y="72" fill="#263354" font-size="7">~95mi</text>
       <text x="295" y="82" fill="#263354" font-size="7">~170km</text>
       <text x="408" y="75" fill="#263354" font-size="7">~280km</text>
     </svg>
   </div>
 
-  <!-- STATS -->
   <div class="stats-strip">
     <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">Days</div></div>
     <div class="stat"><div class="stat-val">3</div><div class="stat-lbl">Countries</div></div>
     <div class="stat"><div class="stat-val">~900km</div><div class="stat-lbl">Road + Sea</div></div>
-    <div class="stat"><div class="stat-val">£464+</div><div class="stat-lbl">Pre-booked</div></div>
+    <div class="stat"><div class="stat-val">£662+</div><div class="stat-lbl">Pre-booked</div></div>
   </div>
 
-  <!-- OVERALL PROGRESS -->
   <div class="overall-prog">
-    <div class="prog-header">
-      <span>Overall Adventure Progress</span>
-      <span id="overall-pct">0%</span>
-    </div>
+    <div class="prog-header"><span>Overall Adventure Progress</span><span id="overall-pct">0%</span></div>
     <div class="prog-bar"><div class="prog-fill" id="overall-fill" style="width:0%"></div></div>
   </div>
 </div>
 
-<!-- MAIN -->
 <div class="main">
-
-  <!-- DAY 1 -->
   <div class="day-card open" id="day1">
     <div class="day-header" onclick="toggleDay('day1')">
-      <div class="day-ring">
-        <svg width="48" height="48" viewBox="0 0 48 48">
-          <circle class="ring-bg" cx="24" cy="24" r="20"/>
-          <circle class="ring-fg" id="ring1" cx="24" cy="24" r="20"
-            stroke="var(--rose)" stroke-dasharray="125.66" stroke-dashoffset="125.66"/>
-        </svg>
-        <div class="ring-pct" id="pct1">0%</div>
-      </div>
-      <div class="day-info">
-        <div class="day-num">Day 1</div>
-        <div class="day-title">Home → Bruges via Dover</div>
-        <div class="day-date">Monday, 25 May 2026</div>
-      </div>
-      <div class="day-flags">🇬🇧 → 🇧🇪</div>
-      <button class="day-toggle">▼</button>
+      <div class="day-ring"><svg width="48" height="48" viewBox="0 0 48 48"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle class="ring-fg" id="ring1" cx="24" cy="24" r="20" stroke="var(--rose)" stroke-dasharray="125.66" stroke-dashoffset="125.66"/></svg><div class="ring-pct" id="pct1">0%</div></div>
+      <div class="day-info"><div class="day-num">Day 1</div><div class="day-title">Home → Bruges via Dover</div><div class="day-date">Monday, 25 May 2026</div></div>
+      <div class="day-flags">🇬🇧 → 🇧🇪</div><button class="day-toggle">▼</button>
     </div>
     <div class="day-body">
-      <div class="spend-bar">
-        <span>Pre-booked:</span>
-        <span class="spend-prepaid">⛴ Ferry incl. below</span>
-        <span class="spend-sep">|</span>
-        <div class="spend-extra-wrap">
-          <label>Day extras £</label>
-          <input class="spend-input" type="number" id="extra1" placeholder="0" oninput="updateTotal()">
-        </div>
-      </div>
+      <div class="spend-bar"><span>Pre-booked:</span><span class="spend-prepaid">⛴ Ferry + 🏨 Hotel £155 incl.</span><span class="spend-sep">|</span><div class="spend-extra-wrap"><label>Day extras £</label><input class="spend-input" type="number" id="extra1" placeholder="0" oninput="updateTotal()"></div></div>
       <ul class="steps" id="steps1">
-
-        <li class="step" data-id="1-1">
-          <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">☀️</div>
-            <div class="step-content">
-              <div class="step-time">07:00</div>
-              <div class="step-title">Rise &amp; shine — last pack</div>
-              <div class="step-sub">9 Grenville Close, Burnham SL1 8HG</div>
-            </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
-          </div>
-          <div class="detail-panel">
-            <p class="detail-desc">Final prep at home. Check passports, car documents, and make sure the ferry confirmation is saved offline (screenshot it — you'll need it without WiFi).</p>
-            <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">📋 Checklist</h4><ul>
-                <li>Passports for both</li><li>Driving licence</li><li>Car insurance green card</li><li>European breakdown cover docs</li><li>This itinerary (offline)</li>
-              </ul></div>
-              <div class="detail-box"><h4 class="blue">💡 Tips</h4><ul>
-                <li>Pack snacks — ferry food is pricey</li><li>Euros cash handy (Belgium parking)</li><li>Charge all devices overnight</li>
-              </ul></div>
-            </div>
-          </div>
-        </li>
-
-        <li class="step" data-id="1-2">
-          <div class="step-row" onclick="toggleStep(this)">
-            <div class="step-check">✓</div>
-            <div class="step-icon">🚗</div>
-            <div class="step-content">
-              <div class="step-time">08:00</div>
-              <div class="step-title">Drive: Burnham → Dover Port</div>
-              <div class="step-sub">~2hr via M25 / A2 · arrive 10:00</div>
-            </div>
-            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
-          </div>
-          <div class="detail-panel">
-            <p class="detail-desc">Head east on the M4 → M25 → A2 → A20 to Dover Eastern Docks. P&O recommends checking in at least 45 minutes before departure.</p>
-            <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">🗺 Route Tips</h4><ul>
+        <li class="step" data-id="1-1"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">☀️</div><div class="step-content"><div class="step-time">07:00</div><div class="step-title">Rise &amp; shine — last pack</div><div class="step-sub">9 Grenville Close, Burnham SL1 8HG</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">Final prep at home. Check passports, car documents, and make sure the ferry confirmation is saved offline.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">📋 Checklist</h4><ul><li>Passports for both</li><li>Driving licence</li><li>Car insurance green card</li><li>European breakdown cover docs</li><li>This itinerary (offline)</li></ul></div><div class="detail-box"><h4 class="blue">💡 Tips</h4><ul><li>Pack snacks — ferry food is pricey</li><li>Euros cash handy (Belgium parking)</li><li>Charge all devices overnight</li></ul></div></div></div></li>
+        <li class="step" data-id="1-2"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">🚗</div><div class="step-content"><div class="step-time">08:00</div><div class="step-title">Drive: Burnham → Dover Port</div><div class="step-sub">~2hr via M25 / A2 · arrive 10:00</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">Head east on the M4 → M25 → A2 → A20 to Dover Eastern Docks. P&O recommends checking in at least 45 minutes before departure.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🗺 Route Tips</h4><ul><li>M25 can be busy Mon morning — leave by 7:45</li><li>Follow signs for "Eastern Docks" not Western</li><li>Fill fuel before M25 — cheaper than motorway</li></ul></div><div class="detail-box"><h4 class="mint">⚠️ Watch out</h4><ul><li>ULEZ zone around M25/M20 junction</li><li>Dover check-in: show booking ref + passports</li></ul></div></div></div></li>
+        <li class="step" data-id="1-3"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">⛴</div><div class="step-content"><div class="step-time">11:00</div><div class="step-title">P&amp;O Ferry: Dover → Calais</div><div class="step-sub">~90 min crossing · booking ref in email</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">P&O Pride of Canterbury or similar. Drive onto car deck, then head upstairs for coffee, a walk on deck, or browse the shop.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🎉 Fun Facts</h4><ul><li>Channel is only 34km at its narrowest</li><li>Up to 400 ships cross daily</li><li>White Cliffs visible from deck departing</li></ul></div><div class="detail-box"><h4 class="blue">🛳 On Board</h4><ul><li>Bureaux de change on board (poor rate)</li><li>Café serves decent coffee</li><li>Cars load front-first, reverse off in Calais</li></ul></div></div></div></li>
+        <li class="step" data-id="1-4"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">🇧🇪</div><div class="step-content"><div class="step-time">~13:30</div><div class="step-title">Drive: Calais → Bruges</div><div class="step-sub">~1h 20min · 130km via E40 motorway</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">Straight shot down the E40 into Belgium. Belgian motorways are free. Bruges old town has a low-emission zone — park at P+R car parks on the edge.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🚗 Driving in Belgium</h4><ul><li>Speed: 120km/h motorway, 70 regional, 50 urban</li><li>Priority to the right at unmarked junctions</li><li>Parking: use P+R Katelijne or Zilverpand</li></ul></div><div class="detail-box"><h4 class="blue">🏙 Bruges Facts</h4><ul><li>Medieval city — UNESCO World Heritage centre</li><li>Known as "Venice of the North" — 80+ canals</li><li>53 windmills once dotted the city walls</li></ul></div></div></div></li>
+        <li class="step" data-id="1-5"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">🏨</div><div class="step-content"><div class="step-time">13:00–20:30</div><div class="step-title">Check in — B&amp;B Huis 'T Schaep</div><div class="step-sub">Korte Vuldersstraat 14, Historic Centre · Conf. #5130.452.090</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">A gorgeous B&amp;B right in Bruges's historic centre — breakfast included! You requested arrival 10–11am; official check-in opens at 13:00 so they may hold bags early. Checkout by 11:30 Tuesday.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🏨 Booking Details</h4><ul><li><strong>Hotel:</strong> B&amp;B Huis 'T Schaep</li><li><strong>Address:</strong> Korte Vuldersstraat 14, 8000 Bruges</li><li><strong>Phone:</strong> +32 50 34 06 30</li><li><strong>Conf #:</strong> 5130.452.090 · PIN: 3858</li><li><strong>Paid:</strong> ~£155 (€179.40) — non-refundable</li><li><strong>Breakfast:</strong> Included ✅</li></ul></div><div class="detail-box"><h4 class="mint">🗝️ Good To Know</h4><ul><li>Check-in: 13:00–20:30 (you requested 10–11am)</li><li>Check-out: by 11:30 Tuesday</li><li>Free WiFi in rooms</li><li>Parking nearby — €14.70/day, no reservation needed</li><li>Large double bed (151–180cm wide)</li><li>NON-REFUNDABLE — no changes!</li></ul></div></div></div></li>
+        <li class="step" data-id="1-6"><div class="step-row" onclick="toggleStep(this)"><div class="step-check">✓</div><div class="step-icon">🍽</div><div class="step-content"><div class="step-time">19:30</div><div class="step-title">Dinner — Belgian Pigeon House</div><div class="step-sub">Reservierungsref. via TheFork · medieval cellar &amp; charcoal oven</div></div><button class="detail-btn" onclick="toggleDetail(event,this)">Details</button></div><div class="detail-panel"><p class="detail-desc">A Bruges gem in a 15th-century building with a vaulted brick cellar. The charcoal oven produces incredible steaks and the Belgian beer list is extensive.</p><div class="detail-grid"><div class="detail-box"><h4 class="gold">🥩 Must Order</h4><ul><li>Côte à l'os from the charcoal oven</li><li>Moules-frites (classic Belgian mussels)</li><li>Local Trappist beer — Westvleteren if available</li></ul></div><div class="detail-box"><h4 class="rose">📞 Booking Info</h4><ul><li>Booked via TheFork — confirm on arrival</li><li>Tell them it's a special trip!</li></ul></div></div></div></li>
+      </ul>
+    </div>
+  </div><div class="detail-box"><h4 class="gold">🗺 Route Tips</h4><ul>
                 <li>M25 can be busy Mon morning — leave by 7:45 if possible</li><li>Follow signs for "Eastern Docks" not Western</li><li>Fill fuel before M25 — cheaper than motorway services</li>
               </ul></div>
               <div class="detail-box"><h4 class="mint">⚠️ Watch out</h4><ul>
@@ -407,20 +338,30 @@
             <div class="step-check">✓</div>
             <div class="step-icon">🏨</div>
             <div class="step-content">
-              <div class="step-time">~15:00</div>
-              <div class="step-title">Check in — Bruges Hotel</div>
-              <div class="step-sub">Details in your email</div>
+              <div class="step-time">13:00–20:30</div>
+              <div class="step-title">Check in — B&amp;B Huis 'T Schaep</div>
+              <div class="step-sub">Korte Vuldersstraat 14, Historic Centre · Conf. #5130.452.090</div>
             </div>
             <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
           </div>
           <div class="detail-panel">
-            <p class="detail-desc">Drop bags, freshen up, and get out to explore! Bruges's Markt square is a 10-minute walk from most central hotels. Golden hour on the canals is spectacular.</p>
+            <p class="detail-desc">A gorgeous B&amp;B right in Bruges's historic centre — breakfast included, so no rush in the morning! You requested arrival 10–11am; official check-in opens at 13:00 so they may hold your bags early. Checkout is by 11:30 Tuesday. The Rozenhoedkaai canal corner (most-photographed in Bruges) is a 5-minute stroll.</p>
             <div class="detail-grid">
-              <div class="detail-box"><h4 class="gold">📍 Must See Today</h4><ul>
-                <li>Markt Square &amp; Belfry Tower</li><li>Rozenhoedkaai — most-photographed canal corner</li><li>Stoofstraat — smallest street in Bruges</li>
+              <div class="detail-box"><h4 class="gold">🏨 Booking Details</h4><ul>
+                <li><strong>Hotel:</strong> B&amp;B Huis 'T Schaep</li>
+                <li><strong>Address:</strong> Korte Vuldersstraat 14, 8000 Bruges</li>
+                <li><strong>Phone:</strong> +32 50 34 06 30</li>
+                <li><strong>Conf #:</strong> 5130.452.090 · PIN: 3858</li>
+                <li><strong>Paid:</strong> ~£155 (€179.40) — non-refundable</li>
+                <li><strong>Breakfast:</strong> Included ✅</li>
               </ul></div>
-              <div class="detail-box"><h4 class="mint">🍺 Bruges Tips</h4><ul>
-                <li>Get a Bruges Card for discounts</li><li>Belgian chocolate shops everywhere — sample freely</li><li>De Halve Maan brewery tours nearby</li>
+              <div class="detail-box"><h4 class="mint">🗝️ Good To Know</h4><ul>
+                <li>Check-in: 13:00–20:30 (you requested 10–11am arrival)</li>
+                <li>Check-out: by 11:30 Tuesday</li>
+                <li>Free WiFi in rooms</li>
+                <li>Parking nearby — €14.70/day, no reservation needed</li>
+                <li>Large double bed (151–180cm wide)</li>
+                <li>Cancellation policy: non-refundable — no changes!</li>
               </ul></div>
             </div>
           </div>
@@ -744,7 +685,7 @@
               <div class="step-time">15:30</div>
               <div class="step-title">Canal Boat or Free Afternoon Explore</div>
               <div class="step-sub">Anne Frank House area · Jordaan · or canal boat tour</div>
-            </div>
+             </div>
             <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
           </div>
           <div class="detail-panel">
@@ -927,6 +868,10 @@
       <span class="amt green">£234.00</span>
     </div>
     <div class="spend-row">
+      <span>🏨 B&amp;B Huis 'T Schaep, Bruges (1 night, breakfast incl.)</span>
+      <span class="amt green">£155.00</span>
+    </div>
+    <div class="spend-row">
       <span>🏠 Haarlem Studio (2 nights)</span>
       <span class="amt green">£230.09</span>
     </div>
@@ -952,7 +897,7 @@
     </div>
     <div class="spend-row total">
       <span>🏆 Grand Total</span>
-      <span class="amt gold" id="grand-total">£507 pre-paid</span>
+      <span class="amt gold" id="grand-total">£662 pre-paid</span>
     </div>
   </div>
 
@@ -1019,6 +964,7 @@
     e.stopPropagation();
     const step = btn.closest('.step');
     const wasOpen = step.classList.contains('open');
+    // close all in same list
     btn.closest('.steps').querySelectorAll('.step.open').forEach(s=>s.classList.remove('open'));
     if(!wasOpen) step.classList.add('open');
     btn.textContent = step.classList.contains('open') ? 'Close' : 'Details';
@@ -1036,9 +982,12 @@
       const pct = steps.length ? Math.round(checked.length/steps.length*100) : 0;
       totalSteps += steps.length;
       totalChecked += checked.length;
+
+      // ring
       const ring = document.getElementById(`ring${d}`);
       const circumference = 125.66;
       ring.style.strokeDashoffset = circumference - (circumference * pct / 100);
+
       document.getElementById(`pct${d}`).textContent = pct+'%';
     });
     const overall = totalSteps ? Math.round(totalChecked/totalSteps*100) : 0;
@@ -1055,7 +1004,7 @@
     document.getElementById('disp2').textContent = `£${e2.toFixed(0)}`;
     document.getElementById('disp3').textContent = `£${e3.toFixed(0)}`;
     document.getElementById('disp4').textContent = `£${e4.toFixed(0)}`;
-    const preBooked = 234 + 230.09 + 43;
+    const preBooked = 234 + 155 + 230.09 + 43; // ferry + bruges hotel + haarlem + rijksmuseum approx GBP
     const extras = e1+e2+e3+e4;
     const total = preBooked + extras;
     document.getElementById('grand-total').textContent = `£${total.toFixed(0)}`;
