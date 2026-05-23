@@ -3,300 +3,1069 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Netherlands Trip — Shirley's Picks</title>
+<title>VS26 Road Trip Adventure</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #080d1a;
+    --surface: #0f1628;
+    --card: #151e35;
+    --card2: #1c2842;
+    --border: #263354;
+    --gold: #e8a020;
+    --gold2: #f5c842;
+    --blue: #4a9eff;
+    --mint: #3dd6ac;
+    --rose: #ff6b8a;
+    --text: #e4eaf8;
+    --muted: #7a8aaa;
+    --r: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--navy); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #080E1A;
-  color: #F8FAFC;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+  /* HERO */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #0a1230 0%, #060c1c 60%, #0d1a0a 100%);
+    padding: 60px 24px 48px;
+    text-align: center;
+  }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .star { position: absolute; background: #fff; border-radius: 50%; animation: twinkle var(--d,3s) var(--dl,0s) infinite ease-in-out; }
+  @keyframes twinkle { 0%,100%{opacity:.15} 50%{opacity:.9} }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #080d1a; font-weight: 800; font-size: 0.7rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900;
+    background: linear-gradient(135deg, #fff 20%, var(--gold2) 60%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.1; margin-bottom: 8px;
+  }
+  .hero-sub { color: var(--muted); font-size: 1rem; margin-bottom: 32px; letter-spacing: 0.05em; }
 
-.progress-bar {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px;
-  background: #1E293B; z-index: 100;
-}
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #38BDF8, #818CF8);
-  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
-  width: 0%;
-}
+  /* ROUTE MAP */
+  .route-map { max-width: 620px; margin: 0 auto 32px; position: relative; }
+  .route-svg { width: 100%; height: auto; filter: drop-shadow(0 4px 24px rgba(74,158,255,0.18)); }
 
-.hero {
-  background: linear-gradient(160deg, #0C3B5E 0%, #1a1060 40%, #080E1A 100%);
-  padding: 52px 24px 36px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -80px; right: -80px;
-  width: 340px; height: 340px;
-  background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -40px; left: -40px;
-  width: 200px; height: 200px;
-  background: radial-gradient(circle, rgba(129,140,248,0.12) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
+  /* STATS STRIP */
+  .stats-strip {
+    display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .stat { text-align: center; }
+  .stat-val { font-size: 1.6rem; font-weight: 800; color: var(--gold2); line-height: 1; }
+  .stat-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
 
-.hero-tag {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(56,189,248,0.12);
-  border: 1px solid rgba(56,189,248,0.25);
-  color: #38BDF8;
-  padding: 5px 14px; border-radius: 100px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; margin-bottom: 18px;
-}
+  /* OVERALL PROGRESS */
+  .overall-prog { max-width: 520px; margin: 0 auto; }
+  .prog-header { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+  .prog-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--blue), var(--mint)); transition: width 0.5s; }
 
-.hero h1 {
-  font-size: 34px; font-weight: 800; line-height: 1.15;
-  letter-spacing: -0.03em; margin-bottom: 10px;
-}
-.hero h1 .gradient {
-  background: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+  /* MAIN CONTENT */
+  .main { max-width: 760px; margin: 0 auto; padding: 32px 16px 60px; }
 
-.hero-sub {
-  color: #64748B; font-size: 14px; line-height: 1.5; margin-bottom: 32px;
-}
-.hero-sub strong { color: #94A3B8; }
+  /* DAY CARDS */
+  .day-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r); margin-bottom: 16px; overflow: hidden;
+    transition: box-shadow 0.25s;
+  }
+  .day-card:hover { box-shadow: 0 4px 32px rgba(74,158,255,0.12); }
 
-.route-wrap { overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-.route-wrap::-webkit-scrollbar { display: none; }
-.route {
-  display: flex; align-items: flex-start;
-  min-width: max-content; gap: 0; padding: 4px 0;
-}
-.route-stop {
-  display: flex; flex-direction: column; align-items: center;
-  min-width: 72px; position: relative;
-}
-.route-stop:not(:last-child)::after {
-  content: '';
-  position: absolute; top: 20px; left: 50%; width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(56,189,248,0.6), rgba(56,189,248,0.15));
-}
-.route-dot {
-  width: 40px; height: 40px;
-  background: linear-gradient(135deg, #0369A1, #4F46E5);
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 18px; margin-bottom: 8px;
-  box-shadow: 0 0 24px rgba(14,165,233,0.35);
-  position: relative; z-index: 1;
-}
-.route-name { font-size: 11px; color: #94A3B8; font-weight: 600; text-align: center; }
-.route-date { font-size: 10px; color: #38BDF8; text-align: center; margin-top: 2px; font-weight: 700; letter-spacing: 0.02em; }
+  .day-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 20px; cursor: pointer; user-select: none;
+    background: var(--card2);
+  }
+  .day-ring { position: relative; flex-shrink: 0; }
+  .day-ring svg { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--border); stroke-width: 4; }
+  .ring-fg { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
+  .ring-pct {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; font-weight: 700; color: var(--text);
+  }
+  .day-info { flex: 1; min-width: 0; }
+  .day-num { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+  .day-title { font-size: 1.05rem; font-weight: 700; margin: 2px 0; }
+  .day-date { font-size: 0.78rem; color: var(--muted); }
+  .day-flags { font-size: 1.3rem; margin-left: auto; }
+  .day-toggle {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--muted); font-size: 0.9rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s, background 0.2s;
+    flex-shrink: 0;
+  }
+  .day-card.open .day-toggle { transform: rotate(180deg); background: var(--border); }
 
-.content { padding: 28px 16px 120px; max-width: 560px; margin: 0 auto; }
-.section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #38BDF8; margin-bottom: 6px; }
-.section-title { font-size: 22px; font-weight: 800; color: #F1F5F9; margin-bottom: 4px; }
-.section-hint { font-size: 13px; color: #475569; margin-bottom: 24px; }
+  .day-body { display: none; padding: 0 20px 20px; }
+  .day-card.open .day-body { display: block; }
 
-.q-card { background: #111827; border: 1px solid #1E293B; border-radius: 20px; padding: 20px; margin-bottom: 14px; transition: border-color 0.3s; }
-.q-card.has-error { border-color: #EF4444; animation: shake 0.4s ease; }
-@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+  /* SPEND BAR */
+  .spend-bar {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; margin: 16px 0;
+    font-size: 0.82rem;
+  }
+  .spend-prepaid { color: var(--mint); font-weight: 600; }
+  .spend-sep { color: var(--border); }
+  .spend-extra-wrap { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .spend-extra-wrap label { color: var(--muted); white-space: nowrap; }
+  .spend-input {
+    width: 70px; background: var(--card2); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); font-size: 0.85rem;
+    padding: 4px 8px; text-align: right;
+  }
+  .spend-input:focus { outline: none; border-color: var(--gold); }
 
-.q-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
-.q-num { width: 30px; height: 30px; flex-shrink: 0; background: linear-gradient(135deg, #0EA5E9, #6366F1); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; margin-top: 1px; }
-.q-title { font-size: 15px; font-weight: 700; color: #F1F5F9; line-height: 1.35; }
-.q-sub { font-size: 12px; color: #475569; margin-top: 3px; }
+  /* STEPS */
+  .steps { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .step {
+    border-radius: 8px; overflow: hidden;
+    border: 1px solid transparent; transition: border-color 0.2s;
+  }
+  .step.checked { border-color: rgba(61,214,172,0.25); }
+  .step-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; cursor: pointer;
+    background: var(--surface);
+    transition: background 0.2s;
+  }
+  .step-row:hover { background: var(--card2); }
+  .step.checked .step-row { background: rgba(61,214,172,0.06); }
 
-.options { display: flex; flex-direction: column; gap: 9px; }
-.option { display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; background: #0A0F1A; border: 1.5px solid #1E293B; border-radius: 14px; cursor: pointer; transition: all 0.18s ease; -webkit-tap-highlight-color: transparent; user-select: none; }
-.option:active { transform: scale(0.97); }
-.option.selected { background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(99,102,241,0.1)); border-color: #38BDF8; }
-.o-radio { width: 20px; height: 20px; flex-shrink: 0; border: 2px solid #1E293B; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.18s ease; margin-top: 2px; }
-.option.selected .o-radio { border-color: #38BDF8; background: #38BDF8; }
-.option.selected .o-radio::after { content: ''; width: 7px; height: 7px; background: white; border-radius: 50%; }
-.o-body { flex: 1; }
-.o-label { font-size: 14px; font-weight: 600; color: #CBD5E1; line-height: 1.3; }
-.option.selected .o-label { color: #38BDF8; }
-.o-desc { font-size: 12px; color: #475569; margin-top: 3px; line-height: 1.45; }
-.o-tag { display: inline-block; background: rgba(251,191,36,0.12); color: #FBBF24; padding: 2px 8px; border-radius: 100px; font-size: 10px; font-weight: 700; margin-top: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
-.o-tag.green { background: rgba(74,222,128,0.12); color: #4ADE80; }
-.o-tag.purple { background: rgba(167,139,250,0.12); color: #A78BFA; }
+  .step-check {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; font-size: 0.75rem;
+  }
+  .step.checked .step-check { background: var(--mint); border-color: var(--mint); color: #080d1a; }
+  .step-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .step-content { flex: 1; min-width: 0; }
+  .step-time { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .step-title { font-size: 0.9rem; font-weight: 600; }
+  .step-sub { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
+  .step.checked .step-title { text-decoration: line-through; color: var(--muted); }
 
-.cta-wrap { position: fixed; bottom: 0; left: 0; right: 0; padding: 20px 20px 32px; background: linear-gradient(to top, #080E1A 55%, transparent); pointer-events: none; }
-.cta-btn { width: 100%; max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 24px; background: linear-gradient(135deg, #0EA5E9, #6366F1); color: white; border: none; border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 40px rgba(14,165,233,0.3); transition: all 0.2s; pointer-events: all; }
-.cta-btn:active { transform: scale(0.97); }
-.cta-count { font-size: 12px; text-align: center; color: #334155; margin-top: 8px; pointer-events: all; }
+  .detail-btn {
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 6px; color: var(--muted); font-size: 0.7rem;
+    padding: 4px 8px; cursor: pointer; white-space: nowrap;
+    transition: all 0.2s; flex-shrink: 0;
+  }
+  .detail-btn:hover, .step.open .detail-btn { background: var(--gold); border-color: var(--gold); color: #080d1a; }
 
-.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
-.overlay.open { display: flex; }
-.sheet { background: #111827; border-radius: 26px 26px 0 0; border-top: 1px solid #1E293B; padding: 12px 24px 48px; width: 100%; max-width: 560px; animation: slideUp 0.3s cubic-bezier(0.32,0.72,0,1); }
-@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-.sheet-handle { width: 36px; height: 4px; background: #1E293B; border-radius: 100px; margin: 0 auto 24px; }
-.sheet h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
-.sheet-sub { font-size: 13px; color: #475569; margin-bottom: 18px; }
-.summary-box { background: #080E1A; border: 1px solid #1E293B; border-radius: 14px; padding: 16px; font-size: 13px; color: #94A3B8; line-height: 1.8; font-family: 'Courier New', monospace; white-space: pre-wrap; margin-bottom: 16px; }
-.copy-btn { width: 100%; padding: 15px; background: #38BDF8; color: #080E1A; border: none; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; transition: all 0.2s; }
-.copy-btn:active { transform: scale(0.98); }
-.copy-btn.copied { background: #4ADE80; }
-.back-btn { width: 100%; padding: 14px; background: transparent; color: #475569; border: 1px solid #1E293B; border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
-.copied-msg { text-align: center; color: #4ADE80; font-size: 13px; font-weight: 600; margin-top: 10px; opacity: 0; transition: opacity 0.3s; }
-.copied-msg.show { opacity: 1; }
+  .detail-panel {
+    display: none; padding: 16px 14px 14px;
+    background: var(--card); border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+  .step.open .detail-panel { display: block; }
+  .detail-desc { color: var(--muted); margin-bottom: 12px; line-height: 1.6; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:480px){ .detail-grid { grid-template-columns: 1fr; } }
+  .detail-box { background: var(--surface); border-radius: 8px; padding: 10px 12px; }
+  .detail-box h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .detail-box h4.gold { color: var(--gold); }
+  .detail-box h4.blue { color: var(--blue); }
+  .detail-box h4.mint { color: var(--mint); }
+  .detail-box h4.rose { color: var(--rose); }
+  .detail-box ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .detail-box ul li { color: var(--muted); padding-left: 14px; position: relative; line-height: 1.4; }
+  .detail-box ul li::before { content: '→'; position: absolute; left: 0; color: var(--gold); }
+  .detail-box .ref { font-size: 0.78rem; color: var(--blue); word-break: break-all; }
+
+  /* SPEND SUMMARY */
+  .spend-section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 24px; margin-top: 32px;
+  }
+  .spend-section h2 { font-size: 1rem; font-weight: 700; margin-bottom: 20px; color: var(--gold2); }
+  .spend-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  .spend-row:last-child { border-bottom: none; }
+  .spend-row.total { font-weight: 700; font-size: 1rem; color: var(--gold2); margin-top: 8px; padding-top: 12px; border-top: 2px solid var(--gold); }
+  .spend-row .amt { font-weight: 600; }
+  .spend-row .amt.green { color: var(--mint); }
+  .spend-row .amt.gold { color: var(--gold2); }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 0.75rem; }
+  footer span { color: var(--rose); }
 </style>
 </head>
 <body>
 
-<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
-
 <div class="hero">
-  <div class="hero-tag">🗺 May 25 to 28, 2026</div>
-  <h1>Netherlands Trip<br><span class="gradient">Your Picks, Shirley</span></h1>
-  <p class="hero-sub">5 taps. Valur books everything <strong>Saturday morning.</strong></p>
-  <div class="route-wrap">
-    <div class="route">
-      <div class="route-stop"><div class="route-dot">🏠</div><div class="route-name">Home</div><div class="route-date">Mon AM</div></div>
-      <div class="route-stop"><div class="route-dot">⛴</div><div class="route-name">Ferry</div><div class="route-date">Mon 25</div></div>
-      <div class="route-stop"><div class="route-dot">🏰</div><div class="route-name">Bruges</div><div class="route-date">Mon night</div></div>
-      <div class="route-stop"><div class="route-dot">🌷</div><div class="route-name">Haarlem</div><div class="route-date">Tue + Wed</div></div>
-      <div class="route-stop"><div class="route-dot">🚲</div><div class="route-name">Amsterdam</div><div class="route-date">Wed day</div></div>
-      <div class="route-stop"><div class="route-dot">🏠</div><div class="route-name">Home</div><div class="route-date">Thu PM</div></div>
+  <div class="stars" id="stars"></div>
+  <div class="badge">May 25 – 28 · 2026</div>
+  <h1>VS26 Road Trip</h1>
+  <p class="hero-sub">Valur &amp; Shirley's Grand Adventure · England → Belgium → Netherlands</p>
+
+  <!-- ROUTE MAP SVG -->
+  <div class="route-map">
+    <svg class="route-svg" viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#4a9eff" opacity="0.8"/>
+        </marker>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Route line -->
+      <path d="M60,80 Q120,60 180,90 Q210,105 240,100 Q300,85 360,100 Q420,115 480,80 Q520,60 555,80"
+            stroke="#4a9eff" stroke-width="2" fill="none" stroke-dasharray="6,4" opacity="0.6" marker-end="url(#arr)"/>
+      <!-- Locations -->
+      <!-- Burnham -->
+      <circle cx="60" cy="80" r="7" fill="#e8a020" filter="url(#glow)"/>
+      <text x="60" y="68" text-anchor="middle" fill="#f5c842" font-size="9" font-weight="bold">🏠 Burnham</text>
+      <!-- Dover -->
+      <circle cx="180" cy="90" r="5" fill="#4a9eff"/>
+      <text x="180" y="106" text-anchor="middle" fill="#7a8aaa" font-size="8">⚓ Dover</text>
+      <!-- Calais -->
+      <circle cx="240" cy="100" r="5" fill="#4a9eff"/>
+      <text x="240" y="116" text-anchor="middle" fill="#7a8aaa" font-size="8">⚓ Calais</text>
+      <!-- Bruges -->
+      <circle cx="340" cy="92" r="8" fill="#ff6b8a" filter="url(#glow)"/>
+      <text x="340" y="80" text-anchor="middle" fill="#ff6b8a" font-size="9" font-weight="bold">🍺 Bruges</text>
+      <!-- Haarlem -->
+      <circle cx="470" cy="78" r="8" fill="#3dd6ac" filter="url(#glow)"/>
+      <text x="470" y="66" text-anchor="middle" fill="#3dd6ac" font-size="9" font-weight="bold">🌷 Haarlem</text>
+      <!-- Amsterdam -->
+      <circle cx="555" cy="80" r="7" fill="#f5c842" filter="url(#glow)"/>
+      <text x="555" y="68" text-anchor="middle" fill="#f5c842" font-size="9" font-weight="bold">🚲 Amsterdam</text>
+      <!-- Sea label -->
+      <text x="210" y="140" text-anchor="middle" fill="#263354" font-size="11" font-style="italic">English Channel 🌊</text>
+      <!-- Distance labels -->
+      <text x="130" y="72" fill="#263354" font-size="7">~95mi</text>
+      <text x="295" y="82" fill="#263354" font-size="7">~170km</text>
+      <text x="408" y="75" fill="#263354" font-size="7">~280km</text>
+    </svg>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">Days</div></div>
+    <div class="stat"><div class="stat-val">3</div><div class="stat-lbl">Countries</div></div>
+    <div class="stat"><div class="stat-val">~900km</div><div class="stat-lbl">Road + Sea</div></div>
+    <div class="stat"><div class="stat-val">£464+</div><div class="stat-lbl">Pre-booked</div></div>
+  </div>
+
+  <!-- OVERALL PROGRESS -->
+  <div class="overall-prog">
+    <div class="prog-header">
+      <span>Overall Adventure Progress</span>
+      <span id="overall-pct">0%</span>
     </div>
+    <div class="prog-bar"><div class="prog-fill" id="overall-fill" style="width:0%"></div></div>
   </div>
 </div>
 
-<div class="content">
-  <div class="section-label">Your preferences</div>
-  <div class="section-title">Tap your choices below</div>
-  <div class="section-hint">All 5 questions. Takes 60 seconds. Valur gets a formatted summary at the end.</div>
+<!-- MAIN -->
+<div class="main">
 
-  <div class="q-card" id="card1">
-    <div class="q-head"><div class="q-num">1</div><div><div class="q-title">Where do you want to stay in Haarlem?</div><div class="q-sub">2 nights, Tue 26 and Wed 27 May</div></div></div>
-    <div class="options">
-      <div class="option" data-q="1" data-v="hotel" data-label="Budget hotel (ibis Styles / Bastion)" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Budget hotel</div><div class="o-desc">ibis Styles Haarlem or Bastion Hotel. Private room, great reviews, parking nearby. Clean, easy, reliable.</div><span class="o-tag">~£100 to £130 per night</span></div></div>
-      <div class="option" data-q="1" data-v="airbnb" data-label="Airbnb" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Airbnb</div><div class="o-desc">More homely, more privacy, feels more like you've actually moved in somewhere. Valur finds the best option.</div><span class="o-tag green">~£80 to £130 per night</span></div></div>
-      <div class="option" data-q="1" data-v="nopref" data-label="No preference — Valur decides" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">No preference</div><div class="o-desc">Whatever gives the best combo of price and location.</div></div></div>
+  <!-- DAY 1 -->
+  <div class="day-card open" id="day1">
+    <div class="day-header" onclick="toggleDay('day1')">
+      <div class="day-ring">
+        <svg width="48" height="48" viewBox="0 0 48 48">
+          <circle class="ring-bg" cx="24" cy="24" r="20"/>
+          <circle class="ring-fg" id="ring1" cx="24" cy="24" r="20"
+            stroke="var(--rose)" stroke-dasharray="125.66" stroke-dashoffset="125.66"/>
+        </svg>
+        <div class="ring-pct" id="pct1">0%</div>
+      </div>
+      <div class="day-info">
+        <div class="day-num">Day 1</div>
+        <div class="day-title">Home → Bruges via Dover</div>
+        <div class="day-date">Monday, 25 May 2026</div>
+      </div>
+      <div class="day-flags">🇬🇧 → 🇧🇪</div>
+      <button class="day-toggle">▼</button>
+    </div>
+    <div class="day-body">
+      <div class="spend-bar">
+        <span>Pre-booked:</span>
+        <span class="spend-prepaid">⛴ Ferry incl. below</span>
+        <span class="spend-sep">|</span>
+        <div class="spend-extra-wrap">
+          <label>Day extras £</label>
+          <input class="spend-input" type="number" id="extra1" placeholder="0" oninput="updateTotal()">
+        </div>
+      </div>
+      <ul class="steps" id="steps1">
+
+        <li class="step" data-id="1-1">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">☀️</div>
+            <div class="step-content">
+              <div class="step-time">07:00</div>
+              <div class="step-title">Rise &amp; shine — last pack</div>
+              <div class="step-sub">9 Grenville Close, Burnham SL1 8HG</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Final prep at home. Check passports, car documents, and make sure the ferry confirmation is saved offline (screenshot it — you'll need it without WiFi).</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">📋 Checklist</h4><ul>
+                <li>Passports for both</li><li>Driving licence</li><li>Car insurance green card</li><li>European breakdown cover docs</li><li>This itinerary (offline)</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">💡 Tips</h4><ul>
+                <li>Pack snacks — ferry food is pricey</li><li>Euros cash handy (Belgium parking)</li><li>Charge all devices overnight</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="1-2">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🚗</div>
+            <div class="step-content">
+              <div class="step-time">08:00</div>
+              <div class="step-title">Drive: Burnham → Dover Port</div>
+              <div class="step-sub">~2hr via M25 / A2 · arrive 10:00</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Head east on the M4 → M25 → A2 → A20 to Dover Eastern Docks. P&O recommends checking in at least 45 minutes before departure.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🗺 Route Tips</h4><ul>
+                <li>M25 can be busy Mon morning — leave by 7:45 if possible</li><li>Follow signs for "Eastern Docks" not Western</li><li>Fill fuel before M25 — cheaper than motorway services</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="mint">⚠️ Watch out</h4><ul>
+                <li>ULEZ zone around M25/M20 junction — you're fine if car is 2015+</li><li>Dover check-in: show booking ref + passports</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="1-3">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">⛴</div>
+            <div class="step-content">
+              <div class="step-time">11:00</div>
+              <div class="step-title">P&O Ferry: Dover → Calais</div>
+              <div class="step-sub">~90 min crossing · booking ref in email</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">P&O Pride of Canterbury or similar. Drive onto car deck, then head upstairs for coffee, a walk on deck, or browse the shop. Passport control is quick — have them ready.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🎉 Fun Facts</h4><ul>
+                <li>Channel is only 34km at its narrowest (near Dover)</li><li>Up to 400 ships cross daily — world's busiest waterway</li><li>White Cliffs visible from deck departing</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">🛳 On Board</h4><ul>
+                <li>Bureaux de change on board (poor rate — use ATM in Calais)</li><li>Café serves decent coffee and breakfast rolls</li><li>Cars load front-first, reverse off in Calais</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="1-4">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🇧🇪</div>
+            <div class="step-content">
+              <div class="step-time">~13:30</div>
+              <div class="step-title">Drive: Calais → Bruges</div>
+              <div class="step-sub">~1h 20min · 130km via E40 motorway</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Straight shot down the E40 into Belgium. Switch to local time (same timezone). Belgian motorways are free. Bruges old town has a low-emission zone — park at one of the P+R car parks on the edge and walk or take the shuttle.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🚗 Driving in Belgium</h4><ul>
+                <li>Speed: 120km/h motorway, 70 regional, 50 urban</li><li>Priority to the right at unmarked junctions</li><li>Bruges LEZ — check if your car needs a sticker</li><li>Parking: use P+R Katelijne or Zilverpand</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">🏙 Bruges Facts</h4><ul>
+                <li>Medieval city — UNESCO World Heritage centre</li><li>Known as "Venice of the North" — 80+ canals</li><li>53 windmills once dotted the city walls</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="1-5">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🏨</div>
+            <div class="step-content">
+              <div class="step-time">~15:00</div>
+              <div class="step-title">Check in — Bruges Hotel</div>
+              <div class="step-sub">Details in your email</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Drop bags, freshen up, and get out to explore! Bruges's Markt square is a 10-minute walk from most central hotels. Golden hour on the canals is spectacular.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">📍 Must See Today</h4><ul>
+                <li>Markt Square &amp; Belfry Tower</li><li>Rozenhoedkaai — most-photographed canal corner</li><li>Stoofstraat — smallest street in Bruges</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="mint">🍺 Bruges Tips</h4><ul>
+                <li>Get a Bruges Card for discounts</li><li>Belgian chocolate shops everywhere — sample freely</li><li>De Halve Maan brewery tours nearby</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="1-6">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🍽</div>
+            <div class="step-content">
+              <div class="step-time">19:30</div>
+              <div class="step-title">Dinner — Belgian Pigeon House</div>
+              <div class="step-sub">Reservierungsref. via TheFork · medieval cellar &amp; charcoal oven</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">A Bruges gem hidden in a 15th-century building with a vaulted brick cellar and a legend of smuggling tunnels beneath. The charcoal oven produces incredible steaks and the Belgian beer list is extensive. Perfect for a special first-night dinner.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🥩 Must Order</h4><ul>
+                <li>Côte à l'os (bone-in ribeye) from the charcoal oven</li><li>Moules-frites (classic Belgian mussels &amp; fries)</li><li>Local Trappist beer — Westvleteren if available</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="rose">📞 Booking Info</h4><ul>
+                <li class="ref">Booked via TheFork — confirm on arrival</li><li>Address: check TheFork confirmation email</li><li>Tell them it's a special trip!</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+      </ul>
     </div>
   </div>
 
-  <div class="q-card" id="card2">
-    <div class="q-head"><div class="q-num">2</div><div><div class="q-title">Ferry timing Monday morning</div><div class="q-sub">Earlier means more time in Bruges. Later means more sleep.</div></div></div>
-    <div class="options">
-      <div class="option" data-q="2" data-v="early" data-label="Early doors — leave home ~06:00" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Early doors 🌅</div><div class="o-desc">Leave home ~06:00, ferry ~09:00. In Bruges by early afternoon. Beats the bank holiday traffic completely.</div><span class="o-tag green">Recommended</span></div></div>
-      <div class="option" data-q="2" data-v="late" data-label="Relaxed start — leave home ~08:00" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Relaxed start ☕</div><div class="o-desc">Leave home ~08:00, ferry ~11:00. Arrive Bruges mid-afternoon. More sleep, more traffic risk on a bank holiday.</div></div></div>
-      <div class="option" data-q="2" data-v="nopref" data-label="No preference — Valur decides" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">No preference</div><div class="o-desc">Valur picks based on best ferry availability and price.</div></div></div>
+  <!-- DAY 2 -->
+  <div class="day-card" id="day2">
+    <div class="day-header" onclick="toggleDay('day2')">
+      <div class="day-ring">
+        <svg width="48" height="48" viewBox="0 0 48 48">
+          <circle class="ring-bg" cx="24" cy="24" r="20"/>
+          <circle class="ring-fg" id="ring2" cx="24" cy="24" r="20"
+            stroke="var(--gold)" stroke-dasharray="125.66" stroke-dashoffset="125.66"/>
+        </svg>
+        <div class="ring-pct" id="pct2">0%</div>
+      </div>
+      <div class="day-info">
+        <div class="day-num">Day 2</div>
+        <div class="day-title">Bruges → Haarlem</div>
+        <div class="day-date">Tuesday, 26 May 2026</div>
+      </div>
+      <div class="day-flags">🇧🇪 → 🇳🇱</div>
+      <button class="day-toggle">▼</button>
+    </div>
+    <div class="day-body">
+      <div class="spend-bar">
+        <span>Pre-booked:</span>
+        <span class="spend-prepaid">🏠 Haarlem Studio £230.09</span>
+        <span class="spend-sep">|</span>
+        <div class="spend-extra-wrap">
+          <label>Day extras £</label>
+          <input class="spend-input" type="number" id="extra2" placeholder="0" oninput="updateTotal()">
+        </div>
+      </div>
+      <ul class="steps" id="steps2">
+
+        <li class="step" data-id="2-1">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">☕</div>
+            <div class="step-content">
+              <div class="step-time">09:00</div>
+              <div class="step-title">Bruges Morning Walk &amp; Breakfast</div>
+              <div class="step-sub">Explore before checkout at 11</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Bruges is magical before the tourist crowds arrive. Grab pastries and coffee from a local bakery and walk along the canals in the morning mist. This is your last couple of hours — make them count.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🥐 Breakfast Spots</h4><ul>
+                <li>Vero Caffe — great espresso near Markt</li><li>Boulangerie Desramaults — artisan bakery</li><li>Or your hotel breakfast if included</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">📸 Photo Spots</h4><ul>
+                <li>Rozenhoedkaai at sunrise — golden reflections</li><li>Begijnhof convent gardens — serene</li><li>Bonifacius bridge — most romantic in Bruges</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="2-2">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🚗</div>
+            <div class="step-content">
+              <div class="step-time">11:00</div>
+              <div class="step-title">Drive: Bruges → Haarlem</div>
+              <div class="step-sub">~3h · 270km via E40/A16/A4</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Head north through Ghent and Antwerp into the Netherlands. The drive crosses the iconic Westerscheldetunnel under the Scheldt river (toll ~€5). Rotterdam then The Hague and up to Haarlem.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🛣 Route Notes</h4><ul>
+                <li>Westerscheldetunnel toll ~€5 — have euros ready</li><li>Dutch speed cameras are merciless — stick to 100/130km/h</li><li>Rotterdam skyline worth a photo stop if time</li><li>Haarlem: park at Raaks Garage (city centre)</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="mint">🌷 Netherlands Facts</h4><ul>
+                <li>25% of Netherlands is below sea level</li><li>More bikes than people (23 million bikes!)</li><li>Haarlem is older than Amsterdam — founded 1245</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="2-3">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🏠</div>
+            <div class="step-content">
+              <div class="step-time">~14:00</div>
+              <div class="step-title">Check in — Haarlem Studio Apartment</div>
+              <div class="step-sub">2 nights · £230.09 pre-paid · check-in details in email</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Your home base for two nights in one of the Netherlands' most charming cities. Haarlem has the same canal architecture as Amsterdam but without the crowds. Drop bags and hit the Grote Markt (main square).</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🏙 Haarlem Highlights</h4><ul>
+                <li>Grote Markt — stunning main square</li><li>Frans Hals Museum — Dutch masters</li><li>Jopenkerk — craft brewery in a church(!)</li><li>Haarlemmerhout — oldest public park in Netherlands</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">💡 Local Tips</h4><ul>
+                <li>Supermarkets: Albert Heijn for groceries &amp; snacks</li><li>Haarlem to Amsterdam: 15 min by train (€4)</li><li>Bike hire available at Haarlem station</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="2-4">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🌆</div>
+            <div class="step-content">
+              <div class="step-time">15:00 – 19:00</div>
+              <div class="step-title">Explore Haarlem Old Town</div>
+              <div class="step-sub">Canals, Grote Kerk, Jopenkerk brewery, markets</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Haarlem is endlessly walkable. The Grote Kerk (St Bavo) dominates the skyline — Mozart played its organ as a child. The Jopenkerk craft brewery inside a converted church is unmissable for a late afternoon drink.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="mint">🍺 Jopenkerk Tips</h4><ul>
+                <li>Order the Jacobus Pils — their flagship</li><li>Sit in the mezzanine for cathedral views</li><li>Book a table if going on a weekend evening</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="rose">🎨 Art &amp; Culture</h4><ul>
+                <li>Teylers Museum — oldest in Netherlands (1778)</li><li>Street art tour around Raamstraat area</li><li>Corrie ten Boom House — moving WWII story</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="2-5">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🍽</div>
+            <div class="step-content">
+              <div class="step-time">19:30</div>
+              <div class="step-title">Dinner in Haarlem</div>
+              <div class="step-sub">Pick your spot — suggestions inside</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Haarlem has a fantastic restaurant scene. The Kleine Houtstraat and Gierstraat streets are packed with great options. Shirley loves good food but not crazy expensive — these are perfect.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🌟 Shirley-Approved Picks</h4><ul>
+                <li>ML — modern Dutch, great value set menus</li><li>Specktakel — Dutch classics in cozy setting</li><li>Jacobus Pieck — hearty, popular, good veggie options</li><li>De Lachende Javaan — Indonesian rijsttafel (feast!)</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">💰 Budget Guide</h4><ul>
+                <li>Starter + main + drink: ~€35–50pp</li><li>Most places accept card (Maestro/Visa)</li><li>Tip isn't expected but 10% is appreciated</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+      </ul>
     </div>
   </div>
 
-  <div class="q-card" id="card3">
-    <div class="q-head"><div class="q-num">3</div><div><div class="q-title">Amsterdam day vibe</div><div class="q-sub">Wednesday. 20 min train from Haarlem, ~€4 return.</div></div></div>
-    <div class="options">
-      <div class="option" data-q="3" data-v="anne" data-label="Anne Frank Museum + wandering" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Anne Frank Museum + wandering</div><div class="o-desc">Timed entry, Valur books in advance. Powerful and moving. Then just explore the canals and cafes.</div><span class="o-tag">~€16 per person</span></div></div>
-      <div class="option" data-q="3" data-v="rijks" data-label="Rijksmuseum + wandering" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Rijksmuseum + wandering</div><div class="o-desc">World class Dutch art. Stunning building. Book in advance. Then explore wherever feels good.</div><span class="o-tag purple">~€22.50 per person</span></div></div>
-      <div class="option" data-q="3" data-v="both" data-label="Both museums + wandering (full day)" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Both museums</div><div class="o-desc">Ambitious but doable. Morning Anne Frank, afternoon Rijksmuseum, evening wander and dinner.</div><span class="o-tag">Full day</span></div></div>
-      <div class="option" data-q="3" data-v="wander" data-label="Pure wander — no plan" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Pure wander — no plan</div><div class="o-desc">Canals, cafes, markets. See what looks interesting. No agenda.</div><span class="o-tag green">Most relaxed</span></div></div>
+  <!-- DAY 3 -->
+  <div class="day-card" id="day3">
+    <div class="day-header" onclick="toggleDay('day3')">
+      <div class="day-ring">
+        <svg width="48" height="48" viewBox="0 0 48 48">
+          <circle class="ring-bg" cx="24" cy="24" r="20"/>
+          <circle class="ring-fg" id="ring3" cx="24" cy="24" r="20"
+            stroke="var(--blue)" stroke-dasharray="125.66" stroke-dashoffset="125.66"/>
+        </svg>
+        <div class="ring-pct" id="pct3">0%</div>
+      </div>
+      <div class="day-info">
+        <div class="day-num">Day 3</div>
+        <div class="day-title">Amsterdam Day Trip 🚲</div>
+        <div class="day-date">Wednesday, 27 May 2026</div>
+      </div>
+      <div class="day-flags">🇳🇱 🎨</div>
+      <button class="day-toggle">▼</button>
+    </div>
+    <div class="day-body">
+      <div class="spend-bar">
+        <span>Pre-booked:</span>
+        <span class="spend-prepaid">🎨 Rijksmuseum €50 (2 tickets)</span>
+        <span class="spend-sep">|</span>
+        <div class="spend-extra-wrap">
+          <label>Day extras £</label>
+          <input class="spend-input" type="number" id="extra3" placeholder="0" oninput="updateTotal()">
+        </div>
+      </div>
+      <ul class="steps" id="steps3">
+
+        <li class="step" data-id="3-1">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🚂</div>
+            <div class="step-content">
+              <div class="step-time">09:00</div>
+              <div class="step-title">Train: Haarlem → Amsterdam Centraal</div>
+              <div class="step-sub">15 min · €4 each · buy at station or OV-chip</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Haarlem station is one of the most beautiful railway stations in the Netherlands. Trains run every 15 minutes. Buy single tickets at the yellow NS machines (card accepted) or tap with a bank card on the OV reader.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🎫 Ticket Tips</h4><ul>
+                <li>NS.nl app — buy tickets on phone</li><li>Day return is cheapest option</li><li>Validate ticket before boarding (yellow scanner)</li><li>Journey time: exactly 15 mins</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">🚉 Amsterdam Centraal</h4><ul>
+                <li>Stunning Gothic/Renaissance building (1889)</li><li>Leave from here for canal boats &amp; bikes</li><li>Free luggage storage lockers at station</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="3-2">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🚲</div>
+            <div class="step-content">
+              <div class="step-time">09:30</div>
+              <div class="step-title">Hire Bikes &amp; Canal Ride</div>
+              <div class="step-sub">MacBike or Star Bikes near Centraal · ~€12/day</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Amsterdam is built for cycling. Hiring bikes for the day is the absolute best way to see the city like a local. Ride the canal rings, through the Jordaan neighbourhood, past the Heineken Experience and down to Museum Square.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🚲 Cycling Survival Guide</h4><ul>
+                <li>Always use the dedicated bike lanes (red asphalt)</li><li>Bell = your best friend — use it constantly</li><li>Lock bike with BOTH locks provided at all times</li><li>Pedestrians have priority at crossings</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="mint">🗺 Route Ideas</h4><ul>
+                <li>Jordaan → Anne Frank House area → Vondelpark</li><li>Prinsengracht canal all the way south</li><li>Museumplein → Rijksmuseum → Albert Cuyp market</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="3-3">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🎨</div>
+            <div class="step-content">
+              <div class="step-time">11:00 – 14:00</div>
+              <div class="step-title">Rijksmuseum — Pre-Booked Entry</div>
+              <div class="step-sub">Tickets pre-paid · €50 · show email QR code at door</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">The Netherlands' greatest museum houses Rembrandt's Night Watch and Vermeer's Milkmaid among 8,000 masterpieces. Your pre-booked tickets mean you skip the 90-min queue. Allow 2–3 hours minimum.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🖼 Must-See Works</h4><ul>
+                <li>The Night Watch — Rembrandt (1642) — enormous!</li><li>The Milkmaid — Vermeer (1657–1658)</li><li>Merry Drinker — Frans Hals</li><li>Room 2.22 — Dutch Golden Age gallery</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">📋 Practical Tips</h4><ul>
+                <li>Show QR code from booking confirmation email</li><li>Audio guide available (app or desk)</li><li>Museum café has good lunch — slightly pricey</li><li>Coat check for bags over 30x30cm</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="3-4">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🍟</div>
+            <div class="step-content">
+              <div class="step-time">14:00</div>
+              <div class="step-title">Lunch &amp; Museumplein Picnic Area</div>
+              <div class="step-sub">I amsterdam sign · FEBO or Vondelpark food carts</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Grab Dutch street food and sit on the grass at Museumplein. The giant I amsterdam letters are gone from here (moved to Schiphol area) but the square is still iconic. FEBO is a Dutch institution — vending machine deep-fried snacks!</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🍟 Dutch Street Food</h4><ul>
+                <li>Stroopwafel — fresh from street cart is 100x better</li><li>Haring (herring) with onions &amp; pickles</li><li>Bitterballen — deep-fried beef ragù bites</li><li>Poffertjes — mini fluffy pancakes with butter</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="mint">🌿 Vondelpark</h4><ul>
+                <li>5-min walk from Rijksmuseum</li><li>Amsterdam's Central Park — great for a stroll</li><li>Free outdoor concerts in summer</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="3-5">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🛶</div>
+            <div class="step-content">
+              <div class="step-time">15:30</div>
+              <div class="step-title">Canal Boat or Free Afternoon Explore</div>
+              <div class="step-sub">Anne Frank House area · Jordaan · or canal boat tour</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">The Jordaan neighbourhood (west of Prinsengracht) is the most charming part of Amsterdam — tiny alleys, independent shops, brown cafés. Or take a 75-minute canal boat tour from near Centraal Station for a completely different perspective.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">⛵ Canal Boat Tips</h4><ul>
+                <li>Blue Boat Company — good value (~€18pp)</li><li>Some boats allow drinks on board</li><li>Evening canal tours are magical with lit bridges</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="rose">🏘 Jordaan Picks</h4><ul>
+                <li>Noordermarkt (Sat market — check if running)</li><li>Winkel 43 — famous apple cake</li><li>Brouwerij 't IJ brewery in a windmill!</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="3-6">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🚂</div>
+            <div class="step-content">
+              <div class="step-time">19:00</div>
+              <div class="step-title">Train back to Haarlem</div>
+              <div class="step-sub">Return journey · 15 min · dinner in Haarlem</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Head back for a relaxed evening in Haarlem. Consider dinner at Jopenkerk brewery or one of the Kleine Houtstraat spots you didn't try yesterday. An early-ish night — you have the ferry home tomorrow!</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🌙 Evening Options</h4><ul>
+                <li>Jopenkerk brewery dinner — book ahead!</li><li>Stroll Haarlem by night — beautifully lit</li><li>Pick up Dutch souvenirs on Grote Houtstraat</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">📦 Pack Tonight</h4><ul>
+                <li>Check-out tomorrow — pack tonight</li><li>Leave time in morning for parking to ferry</li><li>Chocolate souvenirs? Keep cool in car boot</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+      </ul>
     </div>
   </div>
 
-  <div class="q-card" id="card4">
-    <div class="q-head"><div class="q-num">4</div><div><div class="q-title">Bruges dinner — Monday night</div><div class="q-sub">One night. Make it count.</div></div></div>
-    <div class="options">
-      <div class="option" data-q="4" data-v="belgian" data-label="Belgian classics — pre-booked" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Belgian classics, booked in advance</div><div class="o-desc">Mussels, frites, beef stew, proper local beer. Valur finds a great spot before you leave.</div><span class="o-tag green">Local favourite</span></div></div>
-      <div class="option" data-q="4" data-v="book" data-label="Let Valur book something good in advance" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Book something good in advance</div><div class="o-desc">Valur researches and picks the best option. No faff when you arrive tired from travelling.</div></div></div>
-      <div class="option" data-q="4" data-v="find" data-label="Find somewhere authentic on the night" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Find somewhere on the night</div><div class="o-desc">Wander the streets, see what looks good, trust your gut. Bruges is full of great spots.</div></div></div>
+  <!-- DAY 4 -->
+  <div class="day-card" id="day4">
+    <div class="day-header" onclick="toggleDay('day4')">
+      <div class="day-ring">
+        <svg width="48" height="48" viewBox="0 0 48 48">
+          <circle class="ring-bg" cx="24" cy="24" r="20"/>
+          <circle class="ring-fg" id="ring4" cx="24" cy="24" r="20"
+            stroke="var(--mint)" stroke-dasharray="125.66" stroke-dashoffset="125.66"/>
+        </svg>
+        <div class="ring-pct" id="pct4">0%</div>
+      </div>
+      <div class="day-info">
+        <div class="day-num">Day 4</div>
+        <div class="day-title">Haarlem → Calais → Dover → Home 🏠</div>
+        <div class="day-date">Thursday, 28 May 2026</div>
+      </div>
+      <div class="day-flags">🇳🇱 → ⛴ → 🇬🇧</div>
+      <button class="day-toggle">▼</button>
+    </div>
+    <div class="day-body">
+      <div class="spend-bar">
+        <span>Pre-booked:</span>
+        <span class="spend-prepaid">⛴ Return Ferry (incl. in bundle)</span>
+        <span class="spend-sep">|</span>
+        <div class="spend-extra-wrap">
+          <label>Day extras £</label>
+          <input class="spend-input" type="number" id="extra4" placeholder="0" oninput="updateTotal()">
+        </div>
+      </div>
+      <ul class="steps" id="steps4">
+
+        <li class="step" data-id="4-1">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🌅</div>
+            <div class="step-content">
+              <div class="step-time">08:00</div>
+              <div class="step-title">Checkout &amp; Final Haarlem Coffee</div>
+              <div class="step-sub">Leave apartment clean · keys as instructed</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">A bittersweet morning. Do a final sweep of the apartment, leave keys as per host instructions, and grab a proper coffee for the road. You've got a decent drive ahead but the ferry crossing is a nice mid-journey break.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">📋 Checkout Checklist</h4><ul>
+                <li>All chargers &amp; cables packed</li><li>Leave keys as host instructed</li><li>Windows closed, lights off, bins emptied</li><li>Leave a nice review after — hosts love it!</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">☕ Final Caffeine Fix</h4><ul>
+                <li>Coffee Lovers — near Grote Markt, excellent</li><li>Albert Heijn grab-and-go if in a rush</li><li>Fill car fuel before leaving Haarlem</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="4-2">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🚗</div>
+            <div class="step-content">
+              <div class="step-time">08:30</div>
+              <div class="step-title">Drive: Haarlem → Calais</div>
+              <div class="step-sub">~3h · 310km · via A4/E19 through Belgium</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Reverse of Tuesday's drive. Head south through Rotterdam, over the Westerscheldetunnel, through Belgium and back to Calais. P&O check-in at Calais is straightforward — follow port signs.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🛣 Drive Notes</h4><ul>
+                <li>Westerscheldetunnel toll ~€5 (euros or card)</li><li>E40 through Belgium — same as coming</li><li>French roads around Calais — follow Port signs</li><li>Arrive Calais port 45 min before departure</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="mint">⛽ Fuel Tip</h4><ul>
+                <li>Fill up in Belgium — French fuel pricier</li><li>E10 is standard unleaded across continent</li><li>Bring any leftover snacks for the journey</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="4-3">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">⛴</div>
+            <div class="step-content">
+              <div class="step-time">~13:30</div>
+              <div class="step-title">P&O Ferry: Calais → Dover</div>
+              <div class="step-sub">Return crossing · ~90 min · booking ref in email</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">The return crossing — time to reflect on an amazing trip! Get a last French/Belgian treat from the onboard shop, swap stories over coffee, and watch the White Cliffs appear on the horizon. Welcome home.</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🛳 Return Crossing</h4><ul>
+                <li>UK passport control before boarding (in Calais)</li><li>Clocks go back 1 hour — UK is GMT+1 in May (BST)</li><li>No wait at Dover immigration — you're back in the UK</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="rose">🎉 Celebrate!</h4><ul>
+                <li>Buy duty-free chocolates &amp; wine on board</li><li>Toast the trip with a G&T from the bar</li><li>White Cliffs of Dover — photograph them for the album</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" data-id="4-4">
+          <div class="step-row" onclick="toggleStep(this)">
+            <div class="step-check">✓</div>
+            <div class="step-icon">🏠</div>
+            <div class="step-content">
+              <div class="step-time">~17:00</div>
+              <div class="step-title">Drive home: Dover → Burnham</div>
+              <div class="step-sub">~2hr · A2/M25/M4 · adventure complete!</div>
+            </div>
+            <button class="detail-btn" onclick="toggleDetail(event,this)">Details</button>
+          </div>
+          <div class="detail-panel">
+            <p class="detail-desc">Last leg home through the familiar English countryside. M25 may have traffic around 5–6pm — consider stopping somewhere nice for dinner rather than sitting in it. Burnham awaits with a proper cup of tea!</p>
+            <div class="detail-grid">
+              <div class="detail-box"><h4 class="gold">🍵 Homecoming</h4><ul>
+                <li>Stop at Clacket Lane services for tea &amp; rest</li><li>Or beat M25 traffic — leave Dover by 16:00</li><li>Put the kettle on — nothing beats a homecoming brew</li>
+              </ul></div>
+              <div class="detail-box"><h4 class="blue">📸 After the Trip</h4><ul>
+                <li>Back up all photos tonight!</li><li>Leave reviews for hosts &amp; restaurants</li><li>Start planning VS27? 😉</li>
+              </ul></div>
+            </div>
+          </div>
+        </li>
+
+      </ul>
     </div>
   </div>
 
-  <div class="q-card" id="card5">
-    <div class="q-head"><div class="q-num">5</div><div><div class="q-title">Thursday return — how do you want to play it?</div><div class="q-sub">Haarlem to Calais is about 3 hours driving.</div></div></div>
-    <div class="options">
-      <div class="option" data-q="5" data-v="relax" data-label="Relaxed return — leave Haarlem ~14:00, home ~21:00" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Relaxed return 🌊</div><div class="o-desc">Morning at Zandvoort beach or slow Haarlem coffee. Leave ~14:00. Home around 21:00. Friday still protected.</div><span class="o-tag green">Recommended</span></div></div>
-      <div class="option" data-q="5" data-v="early" data-label="Earlier home — leave ~12:00, home ~19:00" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">Earlier home</div><div class="o-desc">Skip the coast, drive straight after a slow morning. Home by ~19:00. More recovery time before the weekend.</div></div></div>
-      <div class="option" data-q="5" data-v="nopref" data-label="No preference — Valur decides" onclick="pick(this)"><div class="o-radio"></div><div class="o-body"><div class="o-label">No preference</div><div class="o-desc">Valur books the best ferry slot and you work from that.</div></div></div>
+  <!-- SPEND SUMMARY -->
+  <div class="spend-section">
+    <h2>💰 Trip Spend Tracker</h2>
+    <div class="spend-row">
+      <span>⛴ P&amp;O Ferry (both ways, car + 2 pax)</span>
+      <span class="amt green">£234.00</span>
+    </div>
+    <div class="spend-row">
+      <span>🏠 Haarlem Studio (2 nights)</span>
+      <span class="amt green">£230.09</span>
+    </div>
+    <div class="spend-row">
+      <span>🎨 Rijksmuseum (2 tickets)</span>
+      <span class="amt green">€50.00 (~£43)</span>
+    </div>
+    <div class="spend-row">
+      <span>📅 Day 1 extras (food, fuel, parking)</span>
+      <span class="amt" id="disp1">£0</span>
+    </div>
+    <div class="spend-row">
+      <span>📅 Day 2 extras (food, fuel, toll)</span>
+      <span class="amt" id="disp2">£0</span>
+    </div>
+    <div class="spend-row">
+      <span>📅 Day 3 extras (bikes, trains, food)</span>
+      <span class="amt" id="disp3">£0</span>
+    </div>
+    <div class="spend-row">
+      <span>📅 Day 4 extras (fuel, food, duty-free)</span>
+      <span class="amt" id="disp4">£0</span>
+    </div>
+    <div class="spend-row total">
+      <span>🏆 Grand Total</span>
+      <span class="amt gold" id="grand-total">£507 pre-paid</span>
     </div>
   </div>
+
 </div>
 
-<div class="cta-wrap">
-  <button class="cta-btn" onclick="submit()">✅ Done — send my picks to Valur</button>
-  <div class="cta-count" id="ctaCount">0 of 5 answered</div>
-</div>
-
-<div class="overlay" id="overlay" onclick="closeSheet(event)">
-  <div class="sheet" id="sheet">
-    <div class="sheet-handle"></div>
-    <h3>Your picks 🎉</h3>
-    <p class="sheet-sub">Copy this and paste it into iMessage to Valur.</p>
-    <div class="summary-box" id="summaryBox"></div>
-    <button class="copy-btn" id="copyBtn" onclick="doCopy()">📱 Copy to paste in iMessage</button>
-    <button class="back-btn" onclick="closeSheet()">Go back and change something</button>
-    <div class="copied-msg" id="copiedMsg">Copied! Now paste it to Valur ✓</div>
-  </div>
-</div>
+<footer>
+  Made with ❤️ for Valur &amp; Shirley · VS26 Road Trip Adventure<br>
+  <span>🌟</span> May 25–28, 2026 · England · Belgium · Netherlands <span>🌟</span>
+</footer>
 
 <script>
-const answers = {};
-const labels = {};
-
-function pick(el) {
-  const q = el.dataset.q;
-  document.querySelectorAll(`[data-q="${q}"]`).forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  answers[q] = el.dataset.v;
-  labels[q] = el.dataset.label;
-  document.getElementById('card' + q).classList.remove('has-error');
-  updateUI();
-}
-
-function updateUI() {
-  const done = Object.keys(answers).length;
-  document.getElementById('prog').style.width = (done / 5 * 100) + '%';
-  document.getElementById('ctaCount').textContent = done === 5 ? 'All done! Tap to see your summary.' : `${done} of 5 answered`;
-}
-
-function submit() {
-  const missing = [];
-  for (let i = 1; i <= 5; i++) { if (!answers[i]) missing.push(i); }
-  if (missing.length) {
-    const card = document.getElementById('card' + missing[0]);
-    card.classList.add('has-error');
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => card.classList.remove('has-error'), 2000);
-    return;
+  // STARS
+  const starsEl = document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s = document.createElement('div');
+    const sz = Math.random()*2.5+0.5;
+    s.className='star';
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--dl:${Math.random()*4}s`;
+    starsEl.appendChild(s);
   }
-  const qNames = ['Haarlem stay', 'Ferry timing', 'Amsterdam day', 'Bruges dinner', 'Return timing'];
-  let msg = 'Hey! Here are my picks for the trip 🗺️\n\n';
-  for (let i = 1; i <= 5; i++) { msg += `${i}. ${qNames[i-1]}: ${labels[i]}\n`; }
-  msg += "\nBook it! Let's go 🎉";
-  document.getElementById('summaryBox').textContent = msg;
-  document.getElementById('overlay').classList.add('open');
-}
 
-function closeSheet(e) {
-  if (!e || e.target === document.getElementById('overlay')) {
-    document.getElementById('overlay').classList.remove('open');
-    document.getElementById('copiedMsg').classList.remove('show');
-    document.getElementById('copyBtn').classList.remove('copied');
-    document.getElementById('copyBtn').textContent = '📱 Copy to paste in iMessage';
+  // STORAGE KEYS
+  const STEP_KEY = 'vs26_steps';
+  const EXTRA_KEY = 'vs26_extras';
+
+  function saveState(){
+    const checked = [];
+    document.querySelectorAll('.step').forEach(el=>{
+      if(el.classList.contains('checked')) checked.push(el.dataset.id);
+    });
+    localStorage.setItem(STEP_KEY, JSON.stringify(checked));
+    const extras = {
+      e1: document.getElementById('extra1').value,
+      e2: document.getElementById('extra2').value,
+      e3: document.getElementById('extra3').value,
+      e4: document.getElementById('extra4').value,
+    };
+    localStorage.setItem(EXTRA_KEY, JSON.stringify(extras));
   }
-}
 
-async function doCopy() {
-  const text = document.getElementById('summaryBox').textContent;
-  try { await navigator.clipboard.writeText(text); }
-  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
-  const btn = document.getElementById('copyBtn');
-  btn.textContent = '✓ Copied!'; btn.classList.add('copied');
-  document.getElementById('copiedMsg').classList.add('show');
-}
+  function loadState(){
+    try {
+      const checked = JSON.parse(localStorage.getItem(STEP_KEY)||'[]');
+      checked.forEach(id=>{
+        const el = document.querySelector(`.step[data-id="${id}"]`);
+        if(el) el.classList.add('checked');
+      });
+      const extras = JSON.parse(localStorage.getItem(EXTRA_KEY)||'{}');
+      if(extras.e1) document.getElementById('extra1').value = extras.e1;
+      if(extras.e2) document.getElementById('extra2').value = extras.e2;
+      if(extras.e3) document.getElementById('extra3').value = extras.e3;
+      if(extras.e4) document.getElementById('extra4').value = extras.e4;
+    } catch(e){}
+  }
+
+  function toggleStep(row){
+    const step = row.closest('.step');
+    step.classList.toggle('checked');
+    updateProgress();
+    saveState();
+  }
+
+  function toggleDetail(e, btn){
+    e.stopPropagation();
+    const step = btn.closest('.step');
+    const wasOpen = step.classList.contains('open');
+    btn.closest('.steps').querySelectorAll('.step.open').forEach(s=>s.classList.remove('open'));
+    if(!wasOpen) step.classList.add('open');
+    btn.textContent = step.classList.contains('open') ? 'Close' : 'Details';
+  }
+
+  function toggleDay(id){
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  function updateProgress(){
+    let totalSteps=0, totalChecked=0;
+    [1,2,3,4].forEach(d=>{
+      const steps = document.querySelectorAll(`#steps${d} .step`);
+      const checked = document.querySelectorAll(`#steps${d} .step.checked`);
+      const pct = steps.length ? Math.round(checked.length/steps.length*100) : 0;
+      totalSteps += steps.length;
+      totalChecked += checked.length;
+      const ring = document.getElementById(`ring${d}`);
+      const circumference = 125.66;
+      ring.style.strokeDashoffset = circumference - (circumference * pct / 100);
+      document.getElementById(`pct${d}`).textContent = pct+'%';
+    });
+    const overall = totalSteps ? Math.round(totalChecked/totalSteps*100) : 0;
+    document.getElementById('overall-fill').style.width = overall+'%';
+    document.getElementById('overall-pct').textContent = overall+'%';
+  }
+
+  function updateTotal(){
+    const e1 = parseFloat(document.getElementById('extra1').value)||0;
+    const e2 = parseFloat(document.getElementById('extra2').value)||0;
+    const e3 = parseFloat(document.getElementById('extra3').value)||0;
+    const e4 = parseFloat(document.getElementById('extra4').value)||0;
+    document.getElementById('disp1').textContent = `£${e1.toFixed(0)}`;
+    document.getElementById('disp2').textContent = `£${e2.toFixed(0)}`;
+    document.getElementById('disp3').textContent = `£${e3.toFixed(0)}`;
+    document.getElementById('disp4').textContent = `£${e4.toFixed(0)}`;
+    const preBooked = 234 + 230.09 + 43;
+    const extras = e1+e2+e3+e4;
+    const total = preBooked + extras;
+    document.getElementById('grand-total').textContent = `£${total.toFixed(0)}`;
+    saveState();
+  }
+
+  // INIT
+  loadState();
+  updateProgress();
+  updateTotal();
 </script>
 </body>
 </html>
