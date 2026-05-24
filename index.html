@@ -230,9 +230,76 @@
   .w-temp { color: var(--gold); font-weight: 700; }
   .w-rain { color: var(--blue); }
   .w-loc  { color: var(--muted); font-size: 0.67rem; opacity: 0.7; }
+
+  /* PIN GATE */
+  #pin-gate {
+    position: fixed; inset: 0; z-index: 9999; background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 24px; transition: opacity 0.5s ease;
+  }
+  #pin-gate.unlocked { opacity: 0; pointer-events: none; }
+  .pin-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px 36px; text-align: center;
+    max-width: 340px; width: 90%;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+  }
+  .pin-title { font-size: 1.5rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+  .pin-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 28px; }
+  .pin-dots { display: flex; gap: 14px; justify-content: center; margin-bottom: 20px; }
+  .pin-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--border); background: transparent;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pin-dot.filled { background: var(--gold); border-color: var(--gold); }
+  .pin-error { color: var(--rose); font-size: 0.82rem; min-height: 1.2em; margin-bottom: 16px; }
+  .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pin-key {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; font-size: 1.2rem; font-weight: 600;
+    color: var(--text); cursor: pointer; transition: background 0.1s, transform 0.1s;
+    user-select: none;
+  }
+  .pin-key:hover { background: var(--card2); }
+  .pin-key:active { transform: scale(0.94); }
+  @keyframes pin-shake {
+    0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)}
+    40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)}
+  }
+  .pin-dots.shake { animation: pin-shake 0.4s ease; }
 </style>
 </head>
 <body>
+
+<!-- PIN GATE -->
+<div id="pin-gate">
+  <div class="pin-card">
+    <div class="pin-title">🗺️ VS26</div>
+    <div class="pin-sub">Enter your PIN to access the trip dashboard</div>
+    <div class="pin-dots" id="pin-dots">
+      <div class="pin-dot" id="pd0"></div>
+      <div class="pin-dot" id="pd1"></div>
+      <div class="pin-dot" id="pd2"></div>
+      <div class="pin-dot" id="pd3"></div>
+    </div>
+    <div class="pin-error" id="pin-error"></div>
+    <div class="pin-keypad">
+      <button class="pin-key" onclick="pinKey('1')">1</button>
+      <button class="pin-key" onclick="pinKey('2')">2</button>
+      <button class="pin-key" onclick="pinKey('3')">3</button>
+      <button class="pin-key" onclick="pinKey('4')">4</button>
+      <button class="pin-key" onclick="pinKey('5')">5</button>
+      <button class="pin-key" onclick="pinKey('6')">6</button>
+      <button class="pin-key" onclick="pinKey('7')">7</button>
+      <button class="pin-key" onclick="pinKey('8')">8</button>
+      <button class="pin-key" onclick="pinKey('9')">9</button>
+      <button class="pin-key" onclick="pinClear()">⌫</button>
+      <button class="pin-key" onclick="pinKey('0')">0</button>
+      <button class="pin-key" onclick="pinClear(true)">✕</button>
+    </div>
+  </div>
+</div>
 
 <div class="hero">
   <div class="stars" id="stars"></div>
@@ -1164,6 +1231,55 @@
     }
   }
   window.addEventListener('load', loadWeather);
+
+  // ── PIN GATE ──────────────────────────────────────────────────────────────
+  (function() {
+    const CORRECT = '1926';
+    const SESSION_KEY = 'vs26_unlocked';
+    const gate = document.getElementById('pin-gate');
+
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      gate.style.display = 'none';
+      return;
+    }
+
+    let entry = '';
+
+    function updateDots() {
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('pd' + i).classList.toggle('filled', i < entry.length);
+      }
+    }
+
+    window.pinKey = function(k) {
+      if (entry.length >= 4) return;
+      document.getElementById('pin-error').textContent = '';
+      entry += k;
+      updateDots();
+      if (entry.length === 4) setTimeout(checkPin, 120);
+    };
+
+    window.pinClear = function(all) {
+      entry = all ? '' : entry.slice(0, -1);
+      updateDots();
+      document.getElementById('pin-error').textContent = '';
+    };
+
+    function checkPin() {
+      if (entry === CORRECT) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        gate.classList.add('unlocked');
+        setTimeout(() => gate.style.display = 'none', 520);
+      } else {
+        const dots = document.getElementById('pin-dots');
+        dots.classList.add('shake');
+        setTimeout(() => dots.classList.remove('shake'), 420);
+        document.getElementById('pin-error').textContent = 'Incorrect PIN — try again';
+        entry = '';
+        updateDots();
+      }
+    }
+  })();
 
 </script>
 </body>
